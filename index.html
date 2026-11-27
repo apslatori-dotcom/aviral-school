@@ -2,1559 +2,906 @@
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AVIRAL" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>AVIRAL - Breath of a School</title>
-  <link id="pwaManifest" rel="manifest" />
-  <script>
-    (function () {
-      function makePngIcon(size) {
-        const c = document.createElement('canvas');
-        c.width = size; c.height = size;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#1e3a8a';
-        ctx.beginPath();
-        ctx.roundRect(0, 0, size, size, size * 0.22);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `bold ${Math.round(size * 0.24)}px sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('AVIRAL', size / 2, size * 0.45);
-        ctx.fillStyle = '#93c5fd';
-        ctx.font = `${Math.round(size * 0.11)}px sans-serif`;
-        ctx.fillText('SCHOOL AI', size / 2, size * 0.68);
-        return c.toDataURL('image/png');
-      }
-      try {
-        const icon192 = makePngIcon(192);
-        const icon512 = makePngIcon(512);
-        const manifest = {
-          name: "AVIRAL - Breath of a School",
-          short_name: "AVIRAL",
-          start_url: "./",
-          scope: "./",
-          display: "standalone",
-          orientation: "portrait",
-          background_color: "#0f172a",
-          theme_color: "#0f172a",
-          icons: [
-            { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        document.getElementById("pwaManifest").href = URL.createObjectURL(blob);
-      } catch (_) {}
-    })();
-  </script>
+  <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
-      --primary: #1e293b;
-      --accent: #2563eb;
-      --accent-dark: #1d4ed8;
-      --success: #16a34a;
-      --danger: #dc2626;
       --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #0f172a;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --accent: #059669;
+      --accent-dark: #047857;
+      --dark: #0f172a;
+      --text: #1e293b;
       --muted: #64748b;
       --border: #cbd5e1;
+      --danger: #dc2626;
+      --warn: #d97706;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text); line-height: 1.5;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 40px; }
 
     /* Header */
-    .header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #fff;
-      padding: calc(12px + env(safe-area-inset-top)) 16px 14px;
+      padding: 14px 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      z-index: 50;
     }
-    .header-top {
-      max-width: 1100px;
+    .topbar-inner {
+      max-width: 1050px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo-box {
-      width: 40px; height: 40px; border-radius: 10px;
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
-      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.25);
     }
-    .brand h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 0.76rem; color: #cbd5e1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .edit-addr { cursor: pointer; text-decoration: underline; color: #93c5fd; font-size: 0.74rem; }
+    .brand h1 { font-size: 1.18rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-sub { font-size: 0.78rem; color: #cbd5e1; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .edit-school-btn {
+      background: rgba(255,255,255,0.12); color: #93c5fd; border: none;
+      padding: 2px 8px; border-radius: 5px; font-size: 0.74rem; cursor: pointer;
+    }
+    .edit-school-btn:hover { background: rgba(255,255,255,0.22); }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .btn-pill {
-      border: none; border-radius: 8px; padding: 7px 11px; font-size: 0.8rem;
-      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-      transition: 0.2s;
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-btn {
+      border: none; border-radius: 8px; padding: 7px 12px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
     }
-    .btn-save-app { background: var(--success); color: #fff; }
-    .btn-api { background: #065f46; border: 1px solid #34d399; color: #ecfdf5; }
+    .btn-save { background: var(--accent); color: #fff; }
+    .btn-save:hover { background: var(--accent-dark); }
+    .btn-server { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    .btn-server:hover { background: #065f46; }
     .lang-select {
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 8px; padding: 6px 9px; font-size: 0.8rem; font-weight: 600;
+      background: #1e293b; color: #fff; border: 1px solid #475569;
+      border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer;
     }
-    .lang-select option { color: #0f172a; background: #fff; }
 
-    /* Nav Tabs */
-    .nav-tabs {
-      max-width: 1100px; margin: 12px auto 0;
+    /* Tabs */
+    .tabs-wrap { max-width: 1050px; margin: 16px auto 0; padding: 0 14px; }
+    .tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: #e2e8f0; padding: 6px; border-radius: 12px;
     }
     .tab-btn {
-      background: rgba(255,255,255,0.1); color: #e2e8f0; border: none;
-      padding: 10px 6px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; text-align: center; transition: 0.2s;
+      border: none; background: transparent; padding: 11px 8px;
+      border-radius: 9px; font-size: 0.92rem; font-weight: 700;
+      color: #475569; cursor: pointer; transition: 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .tab-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    .tab-btn.active {
+      background: #ffffff; color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
 
     /* Main Container */
-    .container { max-width: 1100px; margin: 16px auto 50px; padding: 0 12px; }
-    .module { display: none; }
-    .module.active { display: block; }
-
+    .container { max-width: 1050px; margin: 16px auto; padding: 0 14px; }
     .card {
-      background: var(--card); border-radius: 14px; padding: 16px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;
-      margin-bottom: 14px;
+      background: var(--card); border-radius: 14px; padding: 20px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.06); border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
     }
-    .card-title { margin: 0 0 6px; font-size: 1.05rem; color: #0f172a; }
-    .card-desc { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
+    .card-title { font-size: 1.08rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
 
-    .form-group { margin-bottom: 13px; }
-    label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 5px; color: #1e293b; }
-    input[type="text"], input[type="number"], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 700px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .tab-btn { font-size: 0.82rem; padding: 9px 4px; }
+    }
+
+    label.field-label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    select, input[type="text"], textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
       border-radius: 9px; font-size: 0.92rem; background: #fff; color: var(--text);
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-
-    .upload-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .btn {
-      border: none; border-radius: 10px; padding: 11px 14px; font-size: 0.9rem;
-      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center;
-      justify-content: center; gap: 6px; transition: 0.2s; width: 100%;
+    .upload-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .upload-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; border: none; transition: 0.2s; text-align: center;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 7px 12px; font-size: 0.82rem; width: auto; }
+    .btn-cam { background: var(--primary); color: #fff; }
+    .btn-cam:hover { background: var(--primary-dark); }
+    .btn-gal { background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-gal:hover { background: #e2e8f0; }
+
+    .action-btn {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-top: 14px;
+      box-shadow: 0 3px 10px rgba(37,99,235,0.25); transition: 0.2s;
+    }
+    .action-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+    .action-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .action-btn.green {
+      background: linear-gradient(135deg, #059669, #047857);
+      box-shadow: 0 3px 10px rgba(5,150,105,0.25);
+    }
+
+    /* Mode Selector Pills in Copy Checker */
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .mode-card {
+      border: 2px solid #cbd5e1; border-radius: 10px; padding: 10px 12px;
+      cursor: pointer; background: #f8fafc; transition: 0.2s;
+    }
+    .mode-card.selected {
+      border-color: var(--primary); background: #eff6ff;
+    }
+    .mode-card h4 { font-size: 0.88rem; color: var(--dark); margin-bottom: 2px; }
+    .mode-card p { font-size: 0.76rem; color: var(--muted); }
+
+    .tip-box {
+      background: #fefce8; border: 1px solid #fde047; color: #854d0e;
+      padding: 10px 12px; border-radius: 9px; font-size: 0.82rem; margin-bottom: 14px;
+    }
 
     .preview-box {
-      margin-top: 12px; border: 2px dashed #cbd5e1; border-radius: 12px;
-      padding: 12px; text-align: center; background: #f8fafc;
+      margin-top: 10px; text-align: center; background: #f8fafc;
+      border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px; display: none;
     }
-    .preview-box img { max-height: 220px; max-width: 100%; border-radius: 8px; }
+    .preview-box img { max-height: 240px; max-width: 100%; border-radius: 8px; }
+    .preview-meta { font-size: 0.78rem; color: var(--accent-dark); font-weight: 700; margin-top: 6px; }
 
-    .alert {
-      padding: 11px 14px; border-radius: 10px; font-size: 0.86rem; margin-bottom: 12px;
-      border-left: 4px solid;
+    /* Output Area */
+    .output-box {
+      margin-top: 18px; background: #ffffff; border: 1.5px solid #cbd5e1;
+      border-radius: 12px; padding: 18px; display: none;
     }
-    .alert-error { background: #fef2f2; border-color: var(--danger); color: #991b1b; }
-    .alert-success { background: #f0fdf4; border-color: var(--success); color: #166534; }
-    .alert-info { background: #eff6ff; border-color: var(--accent); color: #1e40af; }
+    .output-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0;
+    }
+    .mini-btn {
+      padding: 6px 12px; border-radius: 7px; border: 1px solid #cbd5e1;
+      background: #f8fafc; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .mini-btn:hover { background: #e2e8f0; }
 
-    .book-overview-box {
-      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-      color: #1e293b;
-    }
-    .book-overview-box h4 {
-      margin: 0 0 5px;
-      font-size: 0.95rem;
-      color: #1e3a8a;
-    }
+    .result-content { font-size: 0.94rem; color: #0f172a; white-space: pre-wrap; line-height: 1.7; }
+    .result-content h3 { color: var(--primary-dark); margin: 14px 0 6px; font-size: 1.02rem; }
+    .err-highlight { background: #fee2e2; color: #991b1b; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+    .ok-highlight { background: #dcfce7; color: #166534; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
 
-    .chapter-item {
-      display: flex; align-items: center; gap: 10px; padding: 8px 12px;
-      border: 1px solid #e2e8f0; border-radius: 9px; margin-bottom: 7px;
-      background: #f8fafc;
+    /* Loader */
+    .loader {
+      display: none; text-align: center; padding: 18px; color: var(--primary); font-weight: 700;
     }
-    .chapter-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
-    .chapter-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: center; justify-content: space-between; }
-
-    .doc-output {
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
-      padding: 16px; margin-top: 12px; white-space: pre-wrap; font-size: 0.93rem;
-    }
-    .doc-header-print {
-      text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px;
-    }
-    .doc-header-print h2 { margin: 0; font-size: 1.2rem; }
-    .doc-header-print p { margin: 3px 0 0; font-size: 0.85rem; color: #334155; }
-    .doc-badge-strip {
-      display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 6px;
-      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.4px;
-      background: #0f172a; color: #fff;
-    }
-    .doc-badge-strip.ans { background: #166534; }
-    .student-meta-strip {
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      border-bottom: 1px dashed #64748b; padding: 8px 0; margin-bottom: 12px;
-      font-size: 0.85rem; font-weight: 600;
-    }
-
-    /* Live Camera & Notebook Canvas */
-    .live-cam-box {
-      position: relative; width: 100%; max-width: 560px; margin: 12px auto 0;
-      border-radius: 12px; overflow: hidden; background: #000; border: 2px solid var(--accent);
-    }
-    .live-cam-box video { width: 100%; display: block; }
-    .live-cam-box canvas {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;
-    }
-    .live-badge {
-      position: absolute; top: 10px; left: 10px; background: rgba(220,38,38,0.9);
-      color: #fff; font-size: 0.74rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 20px; display: flex; align-items: center; gap: 5px;
-    }
-    .speed-pill {
-      position: absolute; top: 10px; right: 10px; background: rgba(15,23,42,0.85);
-      color: #34d399; font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 20px;
-    }
-
-    .canvas-wrap { position: relative; display: inline-block; max-width: 100%; }
-    .canvas-wrap canvas { max-width: 100%; border-radius: 10px; border: 1px solid #cbd5e1; }
-    .mistake-card {
-      background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid var(--danger);
-      border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.88rem;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.65);
-      z-index: 200; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff; border-radius: 14px; max-width: 480px; width: 100%;
-      padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-    }
-    .modal h3 { margin: 0 0 8px; }
-
     .spinner {
-      display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4);
-      border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite;
+      width: 32px; height: 32px; border: 4px solid #dbeafe; border-top-color: var(--primary);
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 8px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-card {
+      background: #fff; border-radius: 14px; max-width: 440px; width: 100%;
+      padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-card h3 { font-size: 1.08rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .status-banner {
+      padding: 12px; border-radius: 9px; font-size: 0.86rem; font-weight: 600;
+      margin: 12px 0; background: #f1f5f9; border: 1px solid #cbd5e1;
+    }
+    .status-banner.success { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+    .status-banner.error { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
     @media print {
-      body * { visibility: hidden; }
-      .printable-area, .printable-area * { visibility: visible; }
-      .printable-area { position: absolute; left: 0; top: 0; width: 100%; border: none !important; box-shadow: none !important; }
-      .no-print { display: none !important; }
+      .topbar, .tabs-wrap, .no-print, .output-toolbar { display: none !important; }
+      body { background: #fff; }
+      .card, .output-box { box-shadow: none; border: none; padding: 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="header no-print">
-    <div class="header-top">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <div class="logo-box">🏫</div>
+        <div class="brand-icon">🏫</div>
         <div>
-          <h1 id="schoolTitle">AVIRAL - Breath of a School</h1>
+          <h1>AVIRAL - Breath of a School</h1>
           <div class="brand-sub">
-            <span id="schoolAddr">Aviral Public School, Latori, Banaras Road</span>
-            <span class="edit-addr" data-i18n="editAddr" onclick="editSchoolInfo()">✏️ पता बदलें</span>
+            <span id="schoolAddressText">Aviral Public School, Latori, Banaras Road</span>
+            <button class="edit-school-btn" onclick="editSchoolInfo()">✏️ पता बदलें</button>
           </div>
         </div>
       </div>
+
       <div class="header-actions">
-        <button class="btn-pill btn-save-app" data-i18n="saveApp" onclick="downloadBackup()">💾 ऐप सेव करें</button>
-        <button id="apiStatusBtn" class="btn-pill btn-api" data-i18n="serverLive" onclick="openApiModal()">🛡️ Server AI ✓</button>
-        <select id="uiLang" class="lang-select" onchange="applyLanguage(this.value)">
+        <button class="pill-btn btn-save" onclick="installAppPrompt()">📥 ऐप सेव करें</button>
+        <button class="pill-btn btn-server" onclick="openServerModal()">🛡️ Server AI ✓</button>
+        <select id="uiLang" class="lang-select" onchange="updateUILang()">
           <option value="hi">🌐 हिंदी (Hindi)</option>
           <option value="en">🌐 English</option>
-          <option value="mr">🌐 मराठी (Marathi)</option>
-          <option value="bn">🌐 বাংলা (Bengali)</option>
-          <option value="gu">🌐 ગુજરાતી (Gujarati)</option>
-          <option value="ta">🌐 தமிழ் (Tamil)</option>
-          <option value="te">🌐 తెలుగు (Telugu)</option>
-          <option value="kn">🌐 ಕನ್ನಡ (Kannada)</option>
-          <option value="pa">🌐 ਪੰਜਾਬੀ (Punjabi)</option>
-          <option value="or">🌐 ଓଡ଼ିଆ (Odia)</option>
+          <option value="hinglish">🌐 Hinglish</option>
         </select>
       </div>
     </div>
-    <nav class="nav-tabs">
-      <button id="tabBtn1" class="tab-btn active" data-i18n="tab1" onclick="switchTab('syllabus', this)">📖 1. सिलेबस डिज़ाइनर</button>
-      <button id="tabBtn2" class="tab-btn" data-i18n="tab2" onclick="switchTab('exam', this)">📝 2. एग्जाम पेपर</button>
-      <button id="tabBtn3" class="tab-btn" data-i18n="tab3" onclick="switchTab('checker', this)">📷 3. कॉपी चेकर</button>
-    </nav>
   </header>
 
+  <!-- Navigation Tabs -->
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('syllabus', this)">📅 1. सिलेबस डिज़ाइनर</button>
+      <button class="tab-btn" onclick="switchTab('exam', this)">📝 2. एग्जाम पेपर</button>
+      <button class="tab-btn" onclick="switchTab('checker', this)">✍️ 3. कॉपी चेकर</button>
+    </div>
+  </div>
+
   <main class="container">
-    <div id="globalAlert"></div>
 
-    <!-- MODULE 1: SYLLABUS DESIGNER -->
-    <section id="mod-syllabus" class="module active">
+    <!-- ==================== TAB 1: SYLLABUS DESIGNER ==================== -->
+    <section id="panel-syllabus" class="tab-panel active">
       <div class="card no-print">
-        <h2 class="card-title" data-i18n="sylStep1Title">Step 1: किताब के कवर या विषय-सूची (Index) की फोटो अपलोड करें</h2>
-        <p class="card-desc" data-i18n="sylStep1Desc">किताब का कवर पेज या अंदर की विषय-सूची (Index) अपलोड करें—AI किताब का पूरा परिचय और सभी पाठों की सूची अपने-आप निकाल देगा।</p>
+        <div class="card-title">Step 1: किताब के कवर या विषय-सूची (Index) की फोटो अपलोड करें</div>
+        <div class="card-desc">किताब का कवर पेज या अंदर की विषय-सूची (Index) अपलोड करें—AI किताब का पूरा परिचय और सभी पाठों की सूची अपने-आप निकाल देगा।</div>
 
-        <div class="form-group">
-          <label data-i18n="selectBookPhoto">1. किताब की फोटो चुनें *</label>
-          <div class="upload-btns">
-            <button type="button" class="btn btn-primary" data-i18n="takePhoto" onclick="document.getElementById('sylCamInput').click()">📷 कैमरे से फोटो लें</button>
-            <button type="button" class="btn btn-outline" data-i18n="uploadPhoto" onclick="document.getElementById('sylFileInput').click()">🖼️ गैलरी से फोटो चुनें</button>
-          </div>
-          <input type="file" id="sylCamInput" accept="image/*" capture="environment" style="display:none" onchange="handleBookImage(event)" />
-          <input type="file" id="sylFileInput" accept="image/*" style="display:none" onchange="handleBookImage(event)" />
-
-          <div id="sylPreviewWrap" class="preview-box" style="display:none;">
-            <img id="sylPreviewImg" alt="Book Preview" />
-            <div style="margin-top:8px;">
-              <button type="button" class="btn btn-outline btn-sm" data-i18n="removePhoto" onclick="clearBookImage()">✕ फोटो हटाएं</button>
-            </div>
-          </div>
+        <label class="field-label">1. किताब की फोटो चुनें</label>
+        <div class="upload-row">
+          <label class="upload-btn btn-cam">
+            📷 कैमरे से फोटो लें
+            <input type="file" accept="image/*" capture="environment" hidden onchange="handleImageUpload(event, 'syl')" />
+          </label>
+          <label class="upload-btn btn-gal">
+            🖼️ गैलरी से फोटो चुनें
+            <input type="file" accept="image/*" hidden onchange="handleImageUpload(event, 'syl')" />
+          </label>
+        </div>
+        <div id="syl-preview" class="preview-box">
+          <img id="syl-img" alt="Book Preview" />
+          <div id="syl-meta" class="preview-meta"></div>
         </div>
 
-        <div class="grid-2">
-          <div class="form-group">
-            <label data-i18n="selectMedium">2. माध्यम चुनें *</label>
-            <select id="sylMedium">
+        <div class="grid-3">
+          <div>
+            <label class="field-label">2. कक्षा / रूम चुनें</label>
+            <select id="syl-class">
+              <option value="Nursery (Age 3-4.5, Room 1)">Nursery (Room 1)</option>
+              <option value="LKG / KG-1 (Age 4-5.5, Room 2)">LKG / KG-1 (Room 2)</option>
+              <option value="UKG / KG-2 (Age 5-6.5, Room 3)">UKG / KG-2 (Room 3)</option>
+              <option value="Class 1 & 2 Combined (Room 4)" selected>Class 1 + 2 (Room 4)</option>
+              <option value="Class 3 & 4 Combined (Room 5)">Class 3 + 4 (Room 5)</option>
+              <option value="Class 5 & 6 Combined (Room 6)">Class 5 + 6 (Room 6)</option>
+              <option value="Class 7 & 8 Combined (Room 7)">Class 7 + 8 (Room 7)</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">3. माध्यम चुनें</label>
+            <select id="syl-medium">
               <option value="Hindi Medium">Hindi Medium</option>
               <option value="English Medium">English Medium</option>
-              <option value="Marathi Medium">Marathi Medium</option>
-              <option value="Bengali Medium">Bengali Medium</option>
-              <option value="Gujarati Medium">Gujarati Medium</option>
-              <option value="Tamil Medium">Tamil Medium</option>
-              <option value="Telugu Medium">Telugu Medium</option>
-              <option value="Kannada Medium">Kannada Medium</option>
-              <option value="Punjabi Medium">Punjabi Medium</option>
-              <option value="Odia Medium">Odia Medium</option>
+              <option value="Bilingual (English + Hindi)">Bilingual (English + Hindi)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label data-i18n="sessionStruct">3. सत्र संरचना</label>
-            <input type="text" id="sylSession" value="July–April (July Revision | Sept Quarterly | Dec Half-Yearly | April Annual | Saturday Bagless)" />
-          </div>
-        </div>
-
-        <button id="btnScanBook" type="button" class="btn btn-primary" data-i18n="scanBookBtn" onclick="scanBookImage()">🔍 किताब का परिचय और पाठ पहचानें</button>
-      </div>
-
-      <!-- Step 2: Book Overview + Review & Approve Chapters -->
-      <div id="sylStep2" class="card no-print" style="display:none;">
-        <h2 class="card-title" data-i18n="sylStep2Title">Step 2: किताब का परिचय और पाठों की सूची जांचें</h2>
-        <p class="card-desc" data-i18n="sylStep2Desc">यदि किसी नाम में सुधार करना हो तो आप सीधे बॉक्स में टाइप करके बदल सकते हैं।</p>
-
-        <div id="bookOverviewCard" class="book-overview-box" style="display:none;">
-          <h4 data-i18n="bookOverviewTitle">📖 पुस्तक परिचय (Book Overview)</h4>
-          <div id="bookOverviewText"></div>
-        </div>
-
-        <div class="grid-3">
-          <div class="form-group">
-            <label data-i18n="lblClass">कक्षा</label>
-            <input type="text" id="detClass" data-i18n-ph="phClass" placeholder="Class 6" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="lblSubject">विषय</label>
-            <input type="text" id="detSubject" data-i18n-ph="phSubject" placeholder="Hindi / Science" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="lblBook">किताब का नाम</label>
-            <input type="text" id="detBookTitle" data-i18n-ph="phBook" placeholder="Book Title" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label data-i18n="lblAuthor">लेखक / लेखिका</label>
-            <input type="text" id="detAuthor" placeholder="Author Name" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="lblPublisher">प्रकाशक</label>
-            <input type="text" id="detPublisher" placeholder="Publisher Name" />
-          </div>
-        </div>
-
-        <div class="chapter-toolbar">
-          <strong>📚 <span data-i18n="chaptersList">पाठों की सूची</span> (<span id="selectedCount">0</span>)</strong>
           <div>
-            <button type="button" class="btn btn-outline btn-sm" data-i18n="selectAll" onclick="toggleAllChapters(true)">✓ सभी चुनें</button>
-            <button type="button" class="btn btn-outline btn-sm" data-i18n="deselectAll" onclick="toggleAllChapters(false)">✕ सभी हटाएं</button>
+            <label class="field-label">4. सत्र संरचना (180-190 दिन)</label>
+            <select id="syl-session">
+              <option value="July-April (July: Previous Class Revision | Sept: Quarterly | Dec: Half-Yearly | April: Annual | Sat: Bagless Day)">July–April (July Revision | Sept Quarterly | Dec Half-Yearly | April Annual | Sat Bagless)</option>
+              <option value="Monthly Activity & FLN Plan">मासिक FLN व गतिविधि योजना</option>
+            </select>
           </div>
         </div>
 
-        <div id="chaptersContainer"></div>
-
-        <div style="display:flex; gap:8px; margin:12px 0;">
-          <input type="text" id="newChapterInput" data-i18n-ph="phAddChapter" placeholder="अतिरिक्त पाठ जोड़ें..." />
-          <button type="button" class="btn btn-primary btn-sm" data-i18n="addBtn" onclick="addCustomChapter()">+ जोड़ें</button>
-        </div>
-
-        <button id="btnGenSyllabus" type="button" class="btn btn-success" data-i18n="genSylBtn" onclick="generateSyllabusAndWorksheet()">✅ चुने हुए पाठों से सिलेबस व वर्कशीट बनाएं</button>
+        <button id="syl-btn" class="action-btn" onclick="runSyllabusAI()">✨ किताब का परिचय और वार्षिक सिलेबस बनाएं</button>
       </div>
 
-      <!-- Step 3: Output -->
-      <div id="sylStep3" class="card printable-area" style="display:none;">
-        <div class="doc-header-print">
-          <h2 id="printSchoolName1">AVIRAL PUBLIC SCHOOL</h2>
-          <p id="printSchoolAddr1">Latori, Banaras Road, Chhattisgarh</p>
-          <p id="printSylMeta" style="font-weight:600; margin-top:6px;"></p>
+      <div id="syl-loader" class="loader">
+        <div class="spinner"></div>
+        AI किताब के पाठ पढ़कर वार्षिक योजना तैयार कर रहा है...
+      </div>
+
+      <div id="syl-output" class="output-box">
+        <div class="output-toolbar">
+          <strong>📅 तैयार वार्षिक सिलेबस योजना</strong>
+          <div>
+            <button class="mini-btn" onclick="copyText('syl-result')">📋 कॉपी करें</button>
+            <button class="mini-btn" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+          </div>
         </div>
-        <div id="syllabusOutputContent" class="doc-output" style="border:none; padding:0; margin:0;"></div>
-        <div class="no-print" style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" data-i18n="printPdf" onclick="window.print()">🖨️ PDF सेव / प्रिंट करें</button>
-          <button type="button" class="btn btn-outline btn-sm" data-i18n="copyText" onclick="copyText('syllabusOutputContent')">📋 टेक्स्ट कॉपी करें</button>
-        </div>
+        <div id="syl-result" class="result-content"></div>
       </div>
     </section>
 
-    <!-- MODULE 2: EXAM PAPER GENERATOR -->
-    <section id="mod-exam" class="module">
+    <!-- ==================== TAB 2: EXAM PAPER GENERATOR ==================== -->
+    <section id="panel-exam" class="tab-panel">
       <div class="card no-print">
-        <h2 class="card-title" data-i18n="examScanTitle">Step 1: किताब के कवर या विषय-सूची (Index) से पाठ पहचानें</h2>
-        <p class="card-desc" data-i18n="examScanDesc">किताब का कवर या इंडेक्स अपलोड करें—AI किताब की पूरी जानकारी और सभी पाठ निकाल देगा, जिनमें से आप परीक्षा के लिए पाठ चुन सकते हैं।</p>
+        <div class="card-title">📝 प्रश्न पत्र और अलग उत्तर कुंजी (Answer Key) जनरेटर</div>
+        <div class="card-desc">किताब के पाठ की फोटो अपलोड करें या नीचे पाठ का नाम लिखें—AI बोर्ड पैटर्न पर प्रश्न पत्र और अलग से उत्तर कुंजी बना देगा।</div>
 
-        <div class="form-group">
-          <div class="upload-btns">
-            <button type="button" class="btn btn-primary" data-i18n="takePhoto" onclick="document.getElementById('examCamInput').click()">📷 कैमरे से फोटो लें</button>
-            <button type="button" class="btn btn-outline" data-i18n="uploadPhoto" onclick="document.getElementById('examFileInput').click()">🖼️ गैलरी से फोटो चुनें</button>
+        <label class="field-label">1. पाठ या इंडेक्स की फोटो (वैकल्पिक)</label>
+        <div class="upload-row">
+          <label class="upload-btn btn-cam">
+            📷 पाठ की फोटो लें
+            <input type="file" accept="image/*" capture="environment" hidden onchange="handleImageUpload(event, 'exam')" />
+          </label>
+          <label class="upload-btn btn-gal">
+            🖼️ गैलरी से चुनें
+            <input type="file" accept="image/*" hidden onchange="handleImageUpload(event, 'exam')" />
+          </label>
+        </div>
+        <div id="exam-preview" class="preview-box">
+          <img id="exam-img" alt="Chapter Preview" />
+          <div id="exam-meta" class="preview-meta"></div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div>
+            <label class="field-label">2. परीक्षा प्रकार</label>
+            <select id="exam-type">
+              <option value="Quarterly Exam (तिमाही परीक्षा - सितंबर)">Quarterly Exam (सितंबर)</option>
+              <option value="Half-Yearly Exam (छमाही परीक्षा - दिसंबर)">Half-Yearly Exam (दिसंबर)</option>
+              <option value="Annual Exam (वार्षिक परीक्षा - अप्रैल)">Annual Exam (अप्रैल)</option>
+              <option value="Weekly Class Test (साप्ताहिक टेस्ट)">Weekly Class Test</option>
+            </select>
           </div>
-          <input type="file" id="examCamInput" accept="image/*" capture="environment" style="display:none" onchange="handleExamBookImage(event)" />
-          <input type="file" id="examFileInput" accept="image/*" style="display:none" onchange="handleExamBookImage(event)" />
-
-          <div id="examPreviewWrap" class="preview-box" style="display:none;">
-            <img id="examPreviewImg" alt="Exam Book Preview" />
-            <div style="margin-top:8px;">
-              <button type="button" class="btn btn-outline btn-sm" data-i18n="removePhoto" onclick="clearExamBookImage()">✕ फोटो हटाएं</button>
-            </div>
+          <div>
+            <label class="field-label">3. कक्षा व विषय</label>
+            <input type="text" id="exam-subject" placeholder="जैसे: कक्षा 4 - हिंदी / पर्यावरण / Maths" />
+          </div>
+          <div>
+            <label class="field-label">4. पूर्णांक व माध्यम</label>
+            <select id="exam-marks">
+              <option value="50 Marks - Hindi Medium">50 अंक (Hindi Medium)</option>
+              <option value="50 Marks - English Medium">50 अंक (English Medium)</option>
+              <option value="25 Marks - Hindi Medium">25 अंक (Hindi Medium)</option>
+              <option value="25 Marks - English Medium">25 अंक (English Medium)</option>
+              <option value="80 Marks - English Medium">80 अंक (English Medium)</option>
+            </select>
           </div>
         </div>
 
-        <button id="btnScanExamBook" type="button" class="btn btn-primary" data-i18n="scanExamBookBtn" onclick="scanExamBookImage()">🔍 किताब स्कैन करें और पाठ लाएं</button>
+        <label class="field-label">5. पाठों के नाम या विशेष निर्देश (यदि फोटो नहीं डाली है)</label>
+        <textarea id="exam-topics" rows="2" placeholder="जैसे: पाठ 1 से 4 तक — सही विकल्प, रिक्त स्थान, सही-गलत और लघु उत्तरीय प्रश्न बनाएं"></textarea>
+
+        <button id="exam-btn" class="action-btn" onclick="runExamAI()">📄 प्रश्न पत्र + उत्तर कुंजी तैयार करें</button>
       </div>
 
+      <div id="exam-loader" class="loader">
+        <div class="spinner"></div>
+        AI प्रश्न पत्र और अलग उत्तर कुंजी तैयार कर रहा है...
+      </div>
+
+      <div id="exam-output" class="output-box">
+        <div class="output-toolbar">
+          <strong>📝 तैयार प्रश्न पत्र और उत्तर कुंजी</strong>
+          <div>
+            <button class="mini-btn" onclick="copyText('exam-result')">📋 कॉपी करें</button>
+            <button class="mini-btn" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+          </div>
+        </div>
+        <div id="exam-result" class="result-content"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HIGH-PRECISION COPY CHECKER ==================== -->
+    <section id="panel-checker" class="tab-panel">
       <div class="card no-print">
-        <h2 class="card-title" data-i18n="examConfigTitle">Step 2: चुने हुए पाठ, पूर्णांक, समय व प्रश्नों के प्रकार (Type of Questions)</h2>
-        <p class="card-desc" data-i18n="examConfigDesc">जिन पाठों से प्रश्न पत्र बनाना है उन पर टिक (✓) रखें, नीचे पूर्णांक, समय और प्रश्नों के प्रकार चुनें।</p>
+        <div class="card-title">✍️ हाई-प्रिसिजन कॉपी चेकर (मात्रा, वर्तनी व स्टेप ऑडिट)</div>
+        <div class="card-desc">AI पहले बच्चे की लिखावट को बिना सुधारे ज्यों-का-त्यों पढ़ेगा और फिर एक-एक लाइन की सभी गलतियाँ पकड़कर अंक सुझाव देगा।</div>
 
-        <div id="examBookOverviewCard" class="book-overview-box" style="display:none;">
-          <h4 data-i18n="bookOverviewTitle">📖 पुस्तक परिचय (Book Overview)</h4>
-          <div id="examBookOverviewText"></div>
+        <div class="tip-box">
+          💡 <strong>95% सटीकता का नियम:</strong> पूरे पन्ने की दूर से फोटो लेने के बजाय एक बार में <strong>1 प्रश्न या 5–6 लाइनों की नज़दीक से (Close-up) सीधी फोटो</strong> लें। (दोनों मोड में बराबर 1 ही रिक्वेस्ट खर्च होती है।)
         </div>
 
-        <div class="grid-3">
-          <div class="form-group">
-            <label data-i18n="lblClass">कक्षा</label>
-            <input type="text" id="examClass" data-i18n-ph="phClass" placeholder="Class 6" />
+        <label class="field-label">1. जांच की गहराई चुनें (Checking Precision Mode)</label>
+        <div class="mode-grid">
+          <div id="mode-strict" class="mode-card selected" onclick="setCheckMode('strict')">
+            <h4>🔍 सख्त High-Res जांच (अनुशंसित)</h4>
+            <p>1600px स्पष्ट फोटो • एक-एक मात्रा, अनुस्वार, स्पेलिंग और गणित के हर स्टेप की बारीक जांच</p>
           </div>
-          <div class="form-group">
-            <label data-i18n="lblSubject">विषय</label>
-            <input type="text" id="examSubject" data-i18n-ph="phSubject" placeholder="Hindi / Science" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="lblBook">किताब का नाम</label>
-            <input type="text" id="examBookTitle" data-i18n-ph="phBook" placeholder="Book Title" />
+          <div id="mode-fast" class="mode-card" onclick="setCheckMode('fast')">
+            <h4>⚡ तेज़ होमवर्क जांच</h4>
+            <p>960px तेज़ फोटो • रोज़मर्रा के होमवर्क की सामान्य जांच और तुरंत फीडबैक</p>
           </div>
         </div>
 
-        <div id="examChaptersSection" style="margin-bottom:14px;">
-          <div class="chapter-toolbar">
-            <strong>📚 <span data-i18n="examChaptersSelectLbl">परीक्षा के लिए चुने गए पाठ</span> (<span id="examSelectedCount">0</span>)</strong>
-            <div>
-              <button type="button" class="btn btn-outline btn-sm" data-i18n="selectAll" onclick="toggleAllExamChapters(true)">✓ सभी चुनें</button>
-              <button type="button" class="btn btn-outline btn-sm" data-i18n="deselectAll" onclick="toggleAllExamChapters(false)">✕ सभी हटाएं</button>
-            </div>
-          </div>
-
-          <div id="examChaptersContainer"></div>
-
-          <div style="display:flex; gap:8px; margin:10px 0;">
-            <input type="text" id="examNewChapterInput" data-i18n-ph="phAddChapter" placeholder="पाठ का नाम जोड़ें..." />
-            <button type="button" class="btn btn-primary btn-sm" data-i18n="addBtn" onclick="addCustomExamChapter()">+ जोड़ें</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label data-i18n="lblExamTerm">परीक्षा सत्र</label>
-            <select id="examTerm">
-              <option value="Quarterly Exam (September)">Quarterly Exam (September)</option>
-              <option value="Half-Yearly Exam (December)">Half-Yearly Exam (December)</option>
-              <option value="Annual Exam (April)">Annual Exam (April)</option>
-              <option value="Monthly Unit Test">Monthly Unit Test</option>
+        <div class="grid-3" style="margin-bottom: 12px;">
+          <div>
+            <label class="field-label">2. विषय चुनें (सटीक नियम हेतु)</label>
+            <select id="chk-subject">
+              <option value="hindi">अ हिंदी (मात्रा, अनुस्वार व वर्तनी)</option>
+              <option value="english">🔤 English (Spelling & Grammar)</option>
+              <option value="math">🔢 गणित (Math Steps & Calculation)</option>
+              <option value="general">📚 सभी विषय / विज्ञान / सामाजिक</option>
             </select>
           </div>
-          <div class="form-group">
-            <label data-i18n="lblPaperLang">पेपर की भाषा</label>
-            <select id="examLang">
-              <option value="Hindi">Hindi</option>
-              <option value="English">English</option>
-              <option value="Marathi">Marathi</option>
-              <option value="Bengali">Bengali</option>
-              <option value="Gujarati">Gujarati</option>
-              <option value="Tamil">Tamil</option>
-              <option value="Telugu">Telugu</option>
-              <option value="Kannada">Kannada</option>
-              <option value="Punjabi">Punjabi</option>
-              <option value="Odia">Odia</option>
+          <div>
+            <label class="field-label">3. विद्यार्थी का नाम व कक्षा (वैकल्पिक)</label>
+            <input type="text" id="chk-student" placeholder="जैसे: आरव शर्मा - कक्षा 5" />
+          </div>
+          <div>
+            <label class="field-label">4. पूर्णांक (अंक देने हेतु)</label>
+            <select id="chk-maxmarks">
+              <option value="10">10 अंक में से जांचें</option>
+              <option value="5">5 अंक में से जांचें</option>
+              <option value="20">20 अंक में से जांचें</option>
+              <option value="none">केवल गलतियाँ बताएं (बिना अंक)</option>
             </select>
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="form-group">
-            <label data-i18n="lblMarks">पूर्णांक (Total Marks)</label>
-            <input type="number" id="examMarks" value="50" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="lblTime">समय (Time Duration)</label>
-            <input type="text" id="examTime" value="2 Hours" />
-          </div>
+        <div style="margin-bottom: 14px;">
+          <label class="field-label">5. सही उत्तर या प्रश्न (वैकल्पिक — यदि आप चाहते हैं कि AI किताब के उत्तर से मिलान करे)</label>
+          <input type="text" id="chk-ref" placeholder="यदि कॉपी में प्रश्न नहीं लिखा है, तो यहाँ प्रश्न या सही उत्तर लिख दें..." />
         </div>
 
-        <div class="form-group">
-          <label data-i18n="lblQTypes">प्रश्नों के प्रकार चुनें (Type of Questions)</label>
-          <div class="grid-2" style="background:#f8fafc; padding:12px; border-radius:9px; border:1px solid #e2e8f0;">
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Multiple Choice Questions (MCQs)" checked /> <span data-i18n="qtMcq">बहुविकल्पीय प्रश्न (MCQs)</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Fill in the Blanks" checked /> <span data-i18n="qtFill">रिक्त स्थान भरें</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="True or False" checked /> <span data-i18n="qtTf">सही या गलत</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Match the Following" checked /> <span data-i18n="qtMatch">सही जोड़ी मिलाएं</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="One Word / One Sentence Answer" /> <span data-i18n="qtOneWord">एक शब्द / वाक्य में उत्तर</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Very Short Answer Questions" checked /> <span data-i18n="qtVshort">अति लघु उत्तरीय प्रश्न</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Short Answer Questions" checked /> <span data-i18n="qtShort">लघु उत्तरीय प्रश्न</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Long Answer Questions" checked /> <span data-i18n="qtLongOnly">दीर्घ उत्तरीय प्रश्न</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Unseen Passage / Comprehension" /> <span data-i18n="qtUnseen">अपठित गद्यांश / पद्यांश</span></label>
-            <label style="font-weight:400;"><input type="checkbox" class="qtype" value="Grammar & Creative Writing" /> <span data-i18n="qtGrammar">व्याकरण / रचनात्मक लेखन</span></label>
-          </div>
+        <label class="field-label">6. बच्चे की कॉपी की फोटो लें</label>
+        <div class="upload-row">
+          <label class="upload-btn btn-cam">
+            📷 कॉपी की फोटो लें
+            <input type="file" accept="image/*" capture="environment" hidden onchange="handleImageUpload(event, 'chk')" />
+          </label>
+          <label class="upload-btn btn-gal">
+            🖼️ गैलरी से कॉपी चुनें
+            <input type="file" accept="image/*" hidden onchange="handleImageUpload(event, 'chk')" />
+          </label>
         </div>
 
-        <div class="form-group">
-          <label data-i18n="lblExtraPattern">विशेष निर्देश / अंक विभाजन (वैकल्पिक)</label>
-          <input type="text" id="examExtraNote" data-i18n-ph="phExtraPattern" placeholder="जैसे: सभी प्रश्नों के सामने अंक लिखें, स्तर कक्षा के अनुरूप रखें" />
+        <div id="chk-preview" class="preview-box">
+          <img id="chk-img" alt="Notebook Preview" />
+          <div id="chk-meta" class="preview-meta"></div>
         </div>
 
-        <button id="btnGenExam" type="button" class="btn btn-success" data-i18n="genExamBtn" onclick="generateExamPaper()">📝 प्रश्न पत्र और अलग उत्तर कुंजी (Answer Sheet) बनाएं</button>
+        <button id="chk-btn" class="action-btn green" onclick="runCheckerAI()">🔍 कॉपी की सख्त जांच शुरू करें</button>
       </div>
 
-      <div id="examOutputCard" class="card printable-area" style="display:none;">
-        <div class="no-print" style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-          <button type="button" id="btnViewPaper" class="btn btn-primary btn-sm" data-i18n="viewPaper" onclick="showExamView('paper')">📄 प्रश्न पत्र (Question Paper)</button>
-          <button type="button" id="btnViewAnswer" class="btn btn-outline btn-sm" data-i18n="viewAns" onclick="showExamView('answer')">✅ अलग उत्तर कुंजी (Answer Sheet)</button>
-          <button type="button" class="btn btn-outline btn-sm" data-i18n="printPdf" onclick="window.print()">🖨️ PDF सेव / प्रिंट करें</button>
-          <button type="button" class="btn btn-outline btn-sm" data-i18n="copyText" onclick="copyCurrentExamView()">📋 कॉपी करें</button>
-        </div>
+      <div id="chk-loader" class="loader">
+        <div class="spinner"></div>
+        AI एक-एक शब्द की मात्रा, स्पेलिंग और स्टेप की बारीकी से जांच कर रहा है...
+      </div>
 
-        <div class="doc-header-print">
-          <h2 id="printSchoolName2">AVIRAL PUBLIC SCHOOL</h2>
-          <p id="printSchoolAddr2">Latori, Banaras Road, Chhattisgarh</p>
-          <p id="printExamMeta" style="font-weight:600; margin-top:5px;"></p>
-          <div id="printDocRoleBadge" class="doc-badge-strip">QUESTION PAPER / प्रश्न पत्र</div>
+      <div id="chk-output" class="output-box">
+        <div class="output-toolbar">
+          <strong>✍️ कॉपी जांच रिपोर्ट (Line-by-Line Audit)</strong>
+          <div>
+            <button class="mini-btn" onclick="copyText('chk-result')">📋 रिपोर्ट कॉपी करें</button>
+            <button class="mini-btn" onclick="window.print()">🖨️ प्रिंट</button>
+          </div>
         </div>
-
-        <div id="studentMetaStrip" class="student-meta-strip">
-          <span>विद्यार्थी का नाम: ________________________</span>
-          <span>रोल नं.: ____________</span>
-          <span>दिनांक: ____________</span>
-        </div>
-
-        <div id="examPaperView" class="doc-output" style="border:none; padding:0; margin:0;"></div>
-        <div id="examAnswerView" class="doc-output" style="border:none; padding:0; margin:0; display:none;"></div>
+        <div id="chk-result" class="result-content"></div>
       </div>
     </section>
 
-    <!-- MODULE 3: SMART QUOTA-SAVER REAL-TIME NOTEBOOK CHECKER -->
-    <section id="mod-checker" class="module">
-      <div class="card">
-        <h2 class="card-title" data-i18n="chkTitle">स्मार्ट कॉपी चेकर (रियल-टाइम व तेज़ फोटो जांच)</h2>
-        <p class="card-desc" data-i18n="chkDesc">लाइव कैमरा चालू करके कॉपी के ऊपर रखें—पन्ना बदलने पर यह अपने-आप 1–2 सेकंड में जांच करेगा (एक ही पन्ने पर बार-बार कोटा खर्च नहीं होगा)।</p>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label data-i18n="chkCtxLbl">कक्षा व विषय</label>
-            <input type="text" id="chkContext" data-i18n-ph="phChkCtx" placeholder="Class 5 - English" />
-          </div>
-          <div class="form-group">
-            <label data-i18n="chkLangLbl">जांच की भाषा</label>
-            <select id="chkLang">
-              <option value="Hindi">Hindi</option>
-              <option value="English">English</option>
-              <option value="Marathi">Marathi</option>
-              <option value="Bengali">Bengali</option>
-              <option value="Gujarati">Gujarati</option>
-              <option value="Tamil">Tamil</option>
-              <option value="Telugu">Telugu</option>
-              <option value="Kannada">Kannada</option>
-              <option value="Punjabi">Punjabi</option>
-              <option value="Odia">Odia</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-bottom:10px;">
-          <button type="button" id="btnStartLiveCam" class="btn btn-danger" data-i18n="liveCamBtn" onclick="toggleLiveCamera()">🎥 लाइव कैमरा रियल-टाइम चेकर</button>
-          <button type="button" class="btn btn-primary" data-i18n="takePhoto" onclick="document.getElementById('chkCamInput').click()">📷 कैमरे से फोटो लें</button>
-          <button type="button" class="btn btn-outline" data-i18n="uploadPhoto" onclick="document.getElementById('chkFileInput').click()">🖼️ गैलरी से फोटो चुनें</button>
-        </div>
-        <input type="file" id="chkCamInput" accept="image/*" capture="environment" style="display:none" onchange="handleNotebookImage(event)" />
-        <input type="file" id="chkFileInput" accept="image/*" style="display:none" onchange="handleNotebookImage(event)" />
-
-        <!-- Real-Time Live Video Container -->
-        <div id="liveCamWrap" style="display:none; text-align:center;">
-          <div class="live-cam-box">
-            <video id="liveVideo" autoplay playsinline muted></video>
-            <canvas id="liveOverlayCanvas"></canvas>
-            <div class="live-badge" id="liveStatusBadge">● LIVE READY</div>
-            <div class="speed-pill" id="liveLatencyBadge">⚡ Smart Saver</div>
-          </div>
-          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" data-i18n="rescanNowBtn" onclick="forceLiveRescan()">🔄 अभी स्कैन करें</button>
-            <button type="button" class="btn btn-success btn-sm" data-i18n="freezeFrameBtn" onclick="captureLiveToStatic()">📸 फ़्रीज़ करके रिपोर्ट देखें</button>
-            <button type="button" class="btn btn-danger btn-sm" data-i18n="stopLiveBtn" onclick="stopLiveCamera()">⏹️ कैमरा बंद करें</button>
-          </div>
-        </div>
-
-        <!-- Static Photo Canvas -->
-        <div id="chkPreviewWrap" class="preview-box" style="display:none;">
-          <div class="canvas-wrap">
-            <canvas id="notebookCanvas"></canvas>
-          </div>
-          <div style="margin-top:10px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-            <button id="btnCheckCopy" type="button" class="btn btn-success btn-sm" data-i18n="checkCopyBtn" onclick="evaluateNotebook()">⚡ तुरंत कॉपी चेक करें</button>
-            <button type="button" class="btn btn-danger btn-sm" data-i18n="clearBtn" onclick="resetNotebookChecker()">🗑️ साफ़ करें</button>
-          </div>
-        </div>
-
-        <div id="chkResultsArea" style="margin-top:14px; display:none;">
-          <h3 style="margin:0 0 8px; font-size:1rem;" data-i18n="chkReportTitle">📋 जांच रिपोर्ट और सुधार:</h3>
-          <div id="chkSummaryBox" class="alert alert-info"></div>
-          <div id="chkMistakesList"></div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- SERVER STATUS & OPTIONAL BACKUP KEY MODAL -->
-  <div id="apiModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 data-i18n="apiModalTitle">🛡️ Netlify Secure Server कनेक्शन</h3>
-      <p style="font-size:0.85rem; color:#334155; margin:0 0 12px;" data-i18n="apiModalDesc">
-        यह ऐप सीधे आपके सुरक्षित Netlify Server से जुड़ा है—किसी भी मोबाइल या लैपटॉप पर API Key पेस्ट करने की जरूरत नहीं है।
+  <!-- Server AI Status Modal -->
+  <div id="serverModal" class="modal-backdrop" onclick="if(event.target===this) closeServerModal()">
+    <div class="modal-card">
+      <h3>🛡️ Netlify Secure Server कनेक्शन</h3>
+      <p style="font-size:0.85rem; color:#475569;">
+        यह ऐप सीधे आपके सुरक्षित Netlify Server से जुड़ा है—किसी भी मोबाइल या लैपटॉप पर API Key पेस्ट करने की ज़रूरत नहीं है।
       </p>
-      <div id="apiTestFeedback"></div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-top:14px;">
-        <button type="button" class="btn btn-outline btn-sm" data-i18n="closeBtn" onclick="closeApiModal()">बंद करें</button>
-        <button type="button" id="btnTestKey" class="btn btn-primary btn-sm" data-i18n="testKeyBtn" onclick="testServerConnection()">🔍 सर्वर कनेक्शन टेस्ट करें</button>
+      <div id="serverStatusBox" class="status-banner">
+        सर्वर की स्थिति जांचने के लिए नीचे बटन दबाएं।
+      </div>
+      <div class="modal-actions">
+        <button class="mini-btn" onclick="closeServerModal()">बंद करें</button>
+        <button class="pill-btn btn-cam" onclick="testServerConnection()">🔍 सर्वर कनेक्शन टेस्ट करें</button>
       </div>
     </div>
   </div>
 
   <script>
-    const I18N = {
-      hi: {
-        editAddr: "✏️ पता बदलें", saveApp: "💾 ऐप सेव करें", serverLive: "🛡️ Server AI ✓",
-        tab1: "📖 1. सिलेबस डिज़ाइनर", tab2: "📝 2. एग्जाम पेपर", tab3: "📷 3. कॉपी चेकर",
-        sylStep1Title: "Step 1: किताब के कवर या विषय-सूची (Index) की फोटो अपलोड करें",
-        sylStep1Desc: "किताब का कवर पेज या अंदर की विषय-सूची (Index) अपलोड करें—AI किताब का पूरा परिचय और सभी पाठों की सूची अपने-आप निकाल देगा।",
-        selectBookPhoto: "1. किताब की फोटो चुनें *", takePhoto: "📷 कैमरे से फोटो लें", uploadPhoto: "🖼️ गैलरी से फोटो चुनें",
-        removePhoto: "✕ फोटो हटाएं", selectMedium: "2. माध्यम चुनें *", sessionStruct: "3. सत्र संरचना",
-        scanBookBtn: "🔍 किताब का परिचय और पाठ पहचानें",
-        sylStep2Title: "Step 2: किताब का परिचय और पाठों की सूची जांचें",
-        sylStep2Desc: "यदि किसी नाम में सुधार करना हो तो आप सीधे बॉक्स में टाइप करके बदल सकते हैं।",
-        bookOverviewTitle: "📖 पुस्तक परिचय (Book Overview)",
-        lblClass: "कक्षा", lblSubject: "विषय", lblBook: "किताब का नाम", lblAuthor: "लेखक / लेखिका", lblPublisher: "प्रकाशक",
-        phClass: "जैसे: कक्षा 6", phSubject: "जैसे: हिंदी व्याकरण", phBook: "किताब का नाम",
-        chaptersList: "पाठों की सूची", selectAll: "✓ सभी चुनें", deselectAll: "✕ सभी हटाएं",
-        phAddChapter: "अतिरिक्त पाठ जोड़ें...", addBtn: "+ जोड़ें",
-        genSylBtn: "✅ चुने हुए पाठों से सिलेबस व वर्कशीट बनाएं",
-        printPdf: "🖨️ PDF सेव / प्रिंट करें", copyText: "📋 कॉपी करें",
-        examScanTitle: "Step 1: किताब के कवर या विषय-सूची (Index) से पाठ पहचानें",
-        examScanDesc: "किताब का कवर या इंडेक्स अपलोड करें—AI किताब की पूरी जानकारी और सभी पाठ निकाल देगा, जिनमें से आप परीक्षा के लिए पाठ चुन सकते हैं।",
-        scanExamBookBtn: "🔍 किताब स्कैन करें और पाठ लाएं",
-        examConfigTitle: "Step 2: चुने हुए पाठ, पूर्णांक, समय व प्रश्नों के प्रकार (Type of Questions)",
-        examConfigDesc: "जिन पाठों से प्रश्न पत्र बनाना है उन पर टिक (✓) रखें, नीचे पूर्णांक, समय और प्रश्नों के प्रकार चुनें।",
-        examChaptersSelectLbl: "परीक्षा के लिए चुने गए पाठ",
-        lblExamTerm: "परीक्षा सत्र", lblMarks: "पूर्णांक (Total Marks)", lblTime: "समय (Time Duration)", lblPaperLang: "पेपर की भाषा",
-        lblQTypes: "प्रश्नों के प्रकार चुनें (Type of Questions)",
-        qtMcq: "बहुविकल्पीय प्रश्न (MCQs)", qtFill: "रिक्त स्थान भरें", qtTf: "सही या गलत",
-        qtMatch: "सही जोड़ी मिलाएं", qtOneWord: "एक शब्द / वाक्य में उत्तर", qtVshort: "अति लघु उत्तरीय प्रश्न",
-        qtShort: "लघु उत्तरीय प्रश्न", qtLongOnly: "दीर्घ उत्तरीय प्रश्न",
-        qtUnseen: "अपठित गद्यांश / पद्यांश", qtGrammar: "व्याकरण / रचनात्मक लेखन",
-        lblExtraPattern: "विशेष निर्देश / अंक विभाजन (वैकल्पिक)",
-        phExtraPattern: "जैसे: सभी प्रश्नों के सामने अंक लिखें, स्तर कक्षा के अनुरूप रखें",
-        genExamBtn: "📝 प्रश्न पत्र और अलग उत्तर कुंजी (Answer Sheet) बनाएं",
-        viewPaper: "📄 प्रश्न पत्र (Question Paper)", viewAns: "✅ अलग उत्तर कुंजी (Answer Sheet)",
-        chkTitle: "स्मार्ट कॉपी चेकर (रियल-टाइम व तेज़ फोटो जांच)",
-        chkDesc: "लाइव कैमरा चालू करके कॉपी के ऊपर रखें—पन्ना बदलने पर यह अपने-आप 1–2 सेकंड में जांच करेगा (एक ही पन्ने पर बार-बार कोटा खर्च नहीं होगा)।",
-        chkCtxLbl: "कक्षा व विषय", phChkCtx: "जैसे: कक्षा 5 - English", chkLangLbl: "जांच की भाषा",
-        liveCamBtn: "🎥 लाइव कैमरा रियल-टाइम चेकर", rescanNowBtn: "🔄 अभी स्कैन करें",
-        freezeFrameBtn: "📸 फ़्रीज़ करके रिपोर्ट देखें", stopLiveBtn: "⏹️ कैमरा बंद करें",
-        checkCopyBtn: "⚡ तुरंत कॉपी चेक करें", clearBtn: "🗑️ साफ़ करें", chkReportTitle: "📋 जांच रिपोर्ट और सुधार:",
-        apiModalTitle: "🛡️ Netlify Secure Server कनेक्शन",
-        apiModalDesc: "यह ऐप सीधे आपके सुरक्षित Netlify Server से जुड़ा है—किसी भी मोबाइल या लैपटॉप पर API Key पेस्ट करने की जरूरत नहीं है।",
-        closeBtn: "बंद करें", testKeyBtn: "🔍 सर्वर कनेक्शन टेस्ट करें",
-        msgChecking: "⚡ जांच हो रही है...", msgNoMistakes: "🎉 शाबाश! कोई बड़ी गलती नहीं मिली।",
-        msgWrong: "गलत लिखा:", msgRight: "सही रूप:"
-      },
-      en: {
-        editAddr: "✏️ Edit Address", saveApp: "💾 Save App", serverLive: "🛡️ Server AI ✓",
-        tab1: "📖 1. Syllabus Designer", tab2: "📝 2. Exam Paper", tab3: "📷 3. Notebook Checker",
-        sylStep1Title: "Step 1: Upload Textbook Cover or Index Photo",
-        sylStep1Desc: "Upload either the book front cover or Table of Contents (Index)—AI will automatically extract the full book overview and chapter list.",
-        selectBookPhoto: "1. Select Textbook Photo *", takePhoto: "📷 Take Photo", uploadPhoto: "🖼️ Choose from Gallery",
-        removePhoto: "✕ Remove Photo", selectMedium: "2. Select Medium *", sessionStruct: "3. Session Structure",
-        scanBookBtn: "🔍 Identify Book Overview & Chapters",
-        sylStep2Title: "Step 2: Review Book Overview & Chapters List",
-        sylStep2Desc: "Click any field or chapter title below to edit before generating your syllabus.",
-        bookOverviewTitle: "📖 Book Overview & Curriculum Details",
-        lblClass: "Class / Grade", lblSubject: "Subject", lblBook: "Book Title", lblAuthor: "Author", lblPublisher: "Publisher",
-        phClass: "e.g. Class 6", phSubject: "e.g. Hindi Grammar / Science", phBook: "Enter book title",
-        chaptersList: "Chapters List", selectAll: "✓ Select All", deselectAll: "✕ Clear All",
-        phAddChapter: "Add custom chapter...", addBtn: "+ Add",
-        genSylBtn: "✅ Generate Syllabus & Practice Worksheet",
-        printPdf: "🖨️ Save PDF / Print", copyText: "📋 Copy",
-        examScanTitle: "Step 1: Scan Book Cover or Index to Load Chapters",
-        examScanDesc: "Upload the textbook cover or index page—AI will extract book details and chapters so you can tick the ones for this exam.",
-        scanExamBookBtn: "🔍 Scan Book & Load Chapters",
-        examConfigTitle: "Step 2: Selected Chapters, Total Marks, Time & Question Types",
-        examConfigDesc: "Keep chapters ticked (✓) for the exam, then set Total Marks, Time Duration, and Question Types below.",
-        examChaptersSelectLbl: "Selected Chapters for Exam",
-        lblExamTerm: "Exam Term", lblMarks: "Total Marks", lblTime: "Time Duration", lblPaperLang: "Paper Language",
-        lblQTypes: "Select Question Types",
-        qtMcq: "Multiple Choice (MCQs)", qtFill: "Fill in the Blanks", qtTf: "True / False",
-        qtMatch: "Match the Following", qtOneWord: "One Word / One Sentence", qtVshort: "Very Short Answer",
-        qtShort: "Short Answer", qtLongOnly: "Long Answer",
-        qtUnseen: "Unseen Passage / Comprehension", qtGrammar: "Grammar & Creative Writing",
-        lblExtraPattern: "Special Pattern Instructions (Optional)",
-        phExtraPattern: "e.g. Show marks for every section clearly",
-        genExamBtn: "📝 Generate Question Paper & Separate Answer Sheet",
-        viewPaper: "📄 Question Paper", viewAns: "✅ Separate Answer Sheet",
-        chkTitle: "Smart Notebook Checker (Real-Time Live & Fast Photo)",
-        chkDesc: "Point Live Camera at a notebook—scans automatically when you turn a page (saves daily quota on steady pages).",
-        chkCtxLbl: "Class & Subject", phChkCtx: "e.g. Class 5 - English", chkLangLbl: "Feedback Language",
-        liveCamBtn: "🎥 Start Real-Time Live Camera", rescanNowBtn: "🔄 Rescan Now",
-        freezeFrameBtn: "📸 Freeze & View Full Report", stopLiveBtn: "⏹️ Stop Camera",
-        checkCopyBtn: "⚡ Check Notebook Now", clearBtn: "🗑️ Clear", chkReportTitle: "📋 Evaluation Report & Corrections:",
-        apiModalTitle: "🛡️ Netlify Secure Server Connection",
-        apiModalDesc: "This app is connected directly to your secure Netlify Server—no API Key needs to be pasted on any phone or laptop.",
-        closeBtn: "Close", testKeyBtn: "🔍 Test Server Connection",
-        msgChecking: "⚡ Analyzing...", msgNoMistakes: "🎉 Great job! No major mistakes found.",
-        msgWrong: "Written:", msgRight: "Correct:"
-      }
+    // State Store
+    const state = {
+      syl: { file: null },
+      exam: { file: null },
+      chk: { file: null, mode: 'strict' },
+      deferredPrompt: null
     };
 
-    let currentLang = 'hi';
-    let sylImageBase64 = null;
-    let examBookImageBase64 = null;
-    let chkImageObj = null;
-    let chkImageBase64 = null;
-    let detectedChapters = [];
-    let examChapters = [];
-    let currentExamView = 'paper';
-
-    let liveStream = null;
-    let liveLoopActive = false;
-    let liveReqInFlight = false;
-    let forceNextLiveScan = false;
-    let lastScannedThumb = null;
-    let lastLiveCanvasSnapshot = null;
-    let lastLiveMistakes = [];
-    let lastLiveSummary = '';
-
-    function t(key) {
-      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
-    }
-
-    function applyLanguage(lang) {
-      currentLang = I18N[lang] ? lang : (lang === 'en' ? 'en' : 'hi');
-      localStorage.setItem('aviral_ui_lang', lang);
-      document.getElementById('uiLang').value = lang;
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (t(k)) el.textContent = t(k);
-      });
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const k = el.getAttribute('data-i18n-ph');
-        if (t(k)) el.placeholder = t(k);
-      });
-    }
-
+    // Load saved school name
     window.addEventListener('DOMContentLoaded', () => {
-      const savedName = localStorage.getItem('aviral_school_name');
-      const savedAddr = localStorage.getItem('aviral_school_addr');
-      if (savedName) document.getElementById('schoolTitle').textContent = savedName;
-      if (savedAddr) document.getElementById('schoolAddr').textContent = savedAddr;
-      const savedLang = localStorage.getItem('aviral_ui_lang') || 'hi';
-      applyLanguage(savedLang);
+      const savedSchool = localStorage.getItem('aviral_school_info');
+      if (savedSchool) document.getElementById('schoolAddressText').textContent = savedSchool;
     });
 
-    function showGlobalAlert(msg, type = 'error') {
-      const box = document.getElementById('globalAlert');
-      box.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
-    }
-    function clearGlobalAlert() {
-      document.getElementById('globalAlert').innerHTML = '';
-    }
-
-    function switchTab(tab, btn) {
-      if (tab !== 'checker') stopLiveCamera();
-      document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('mod-' + tab).classList.add('active');
-      btn.classList.add('active');
-      clearGlobalAlert();
-    }
-
     function editSchoolInfo() {
-      const name = prompt('School Name:', document.getElementById('schoolTitle').textContent);
-      if (name && name.trim()) {
-        document.getElementById('schoolTitle').textContent = name.trim();
-        localStorage.setItem('aviral_school_name', name.trim());
-      }
-      const addr = prompt('School Address:', document.getElementById('schoolAddr').textContent);
-      if (addr && addr.trim()) {
-        document.getElementById('schoolAddr').textContent = addr.trim();
-        localStorage.setItem('aviral_school_addr', addr.trim());
+      const current = document.getElementById('schoolAddressText').textContent;
+      const updated = prompt('स्कूल का नाम व पता दर्ज करें:', current);
+      if (updated && updated.trim()) {
+        document.getElementById('schoolAddressText').textContent = updated.trim();
+        localStorage.setItem('aviral_school_info', updated.trim());
       }
     }
 
-    function openApiModal() {
-      document.getElementById('apiTestFeedback').innerHTML = '';
-      document.getElementById('apiModal').classList.add('open');
-    }
-    function closeApiModal() {
-      document.getElementById('apiModal').classList.remove('open');
-    }
-
-    async function testServerConnection() {
-      const fb = document.getElementById('apiTestFeedback');
-      const btn = document.getElementById('btnTestKey');
-      btn.disabled = true;
-      btn.textContent = t('msgChecking');
-      try {
-        await callGeminiAPI('Reply OK', null, false, 9500);
-        const usedModel = localStorage.getItem('aviral_working_model') || 'Gemini';
-        fb.innerHTML = `<div class="alert alert-success">✅ Netlify Secure Server पूरी तरह सक्रिय है! (Model: <strong>${usedModel}</strong>)</div>`;
-      } catch (err) {
-        fb.innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t('testKeyBtn');
+    // PWA Install
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+    });
+    function installAppPrompt() {
+      if (state.deferredPrompt) {
+        state.deferredPrompt.prompt();
+      } else {
+        alert('मोबाइल ब्राउज़र के ऊपर दाईं ओर 3 बिंदुओं (⋮) पर क्लिक करके "Add to Home Screen" चुनें—ऐप सीधे होम स्क्रीन पर सेव हो जाएगा।');
       }
     }
 
-    function compressImageFile(file, maxDim = 960, quality = 0.74) {
+    // Tab Navigation
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + tabId).classList.add('active');
+    }
+
+    // Copy Checker Mode Toggle
+    function setCheckMode(mode) {
+      state.chk.mode = mode;
+      document.getElementById('mode-strict').classList.toggle('selected', mode === 'strict');
+      document.getElementById('mode-fast').classList.toggle('selected', mode === 'fast');
+      if (state.chk.file) {
+        document.getElementById('chk-meta').textContent =
+          mode === 'strict'
+            ? '✅ सख्त High-Res मोड (1600px स्पष्टता) सक्रिय'
+            : '⚡ तेज़ होमवर्क मोड (960px) सक्रिय';
+      }
+    }
+
+    // Handle Image Selection
+    function handleImageUpload(event, key) {
+      const file = event.target.files[0];
+      if (!file) return;
+      state[key].file = file;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById(key + '-img').src = e.target.result;
+        document.getElementById(key + '-preview').style.display = 'block';
+        if (key === 'chk') {
+          setCheckMode(state.chk.mode);
+        } else {
+          document.getElementById(key + '-meta').textContent = '✅ फोटो तैयार है (' + Math.round(file.size / 1024) + ' KB)';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Smart Image Compression with High-Res Support for Copy Checker
+    function compressImageToBase64(file, maxDim = 1200, quality = 0.82, enhanceContrast = false) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = e => {
+        reader.onload = (e) => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width, h = img.height;
+            let w = img.width;
+            let h = img.height;
             if (w > maxDim || h > maxDim) {
-              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
-              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
             }
             const canvas = document.createElement('canvas');
-            canvas.width = w; canvas.height = h;
+            canvas.width = w;
+            canvas.height = h;
             const ctx = canvas.getContext('2d');
+            if (enhanceContrast) {
+              ctx.filter = 'contrast(1.12) brightness(1.02)';
+            }
             ctx.drawImage(img, 0, 0, w, h);
             const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({ dataUrl, base64: dataUrl.split(',')[1], img });
+            resolve(dataUrl.split(',')[1]);
           };
-          img.onerror = () => reject(new Error('Image load failed'));
+          img.onerror = reject;
           img.src = e.target.result;
         };
-        reader.onerror = () => reject(new Error('File read failed'));
+        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    // Calls /.netlify/functions/gemini (No API Key stored in browser)
-    async function callGeminiAPI(promptText, base64Image = null, expectJson = false, timeoutMs = 15000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      const preferredModel = localStorage.getItem('aviral_working_model') || '';
+    // Call Netlify Secure Function
+    async function callServerAI(promptText, imageBase64 = null, temperature = 0.3) {
+      const parts = [{ text: promptText }];
+      if (imageBase64) {
+        parts.push({
+          inlineData: {
+            mimeType: 'image/jpeg',
+            data: imageBase64
+          }
+        });
+      }
 
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          temperature: temperature,
+          maxOutputTokens: 4096
+        }
+      };
+
+      const res = await fetch('/.netlify/functions/gemini', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        throw new Error(data.error?.message || data.error || 'Server AI त्रुटि');
+      }
+
+      const text =
+        data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') ||
+        data.text ||
+        data.reply;
+
+      if (!text) throw new Error('AI से कोई उत्तर प्राप्त नहीं हुआ।');
+      return text;
+    }
+
+    // Server Connection Test Modal
+    function openServerModal() {
+      document.getElementById('serverModal').style.display = 'flex';
+      testServerConnection();
+    }
+    function closeServerModal() {
+      document.getElementById('serverModal').style.display = 'none';
+    }
+    async function testServerConnection() {
+      const box = document.getElementById('serverStatusBox');
+      box.className = 'status-banner';
+      box.textContent = '⏳ Netlify Secure Server से संपर्क किया जा रहा है...';
       try {
-        const response = await fetch('/.netlify/functions/gemini', {
+        const res = await fetch('/.netlify/functions/gemini', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({ promptText, base64Image, expectJson, preferredModel })
+          body: JSON.stringify({
+            action: 'test',
+            contents: [{ role: 'user', parts: [{ text: 'Reply with ONLY: OK' }] }],
+            generationConfig: { maxOutputTokens: 10 }
+          })
         });
-        clearTimeout(timer);
-
-        const rawResp = await response.text();
-        let data;
-        try {
-          data = JSON.parse(rawResp);
-        } catch (_) {
-          throw new Error('Netlify Function नहीं मिली। कृपया पूरा aviral फोल्डर (जिसमें netlify/functions/gemini.js है) Netlify पर Deploy करें।');
-        }
-
-        if (!response.ok) {
-          throw new Error(data.error || `Server Error (${response.status})`);
-        }
-
-        if (data.model) {
-          localStorage.setItem('aviral_working_model', data.model);
-        }
-        return data.text;
-      } catch (err) {
-        clearTimeout(timer);
-        if (err.name === 'AbortError') throw new Error('अनुरोध में समय अधिक लगा, कृपया पुनः प्रयास करें।');
-        throw err;
-      }
-    }
-
-    function extractJSON(rawText) {
-      const cleaned = rawText.replace(/```json/gi, '').replace(/```/g, '').trim();
-      const firstBrace = cleaned.indexOf('{');
-      const lastBrace = cleaned.lastIndexOf('}');
-      if (firstBrace === -1 || lastBrace === -1) throw new Error('Invalid JSON response');
-      return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
-    }
-
-    /* ==================== MODULE 1: SYLLABUS DESIGNER ==================== */
-    async function handleBookImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      clearGlobalAlert();
-      try {
-        const { dataUrl, base64 } = await compressImageFile(file, 960, 0.76);
-        sylImageBase64 = base64;
-        document.getElementById('sylPreviewImg').src = dataUrl;
-        document.getElementById('sylPreviewWrap').style.display = 'block';
-      } catch (err) {
-        showGlobalAlert(err.message);
-      }
-    }
-
-    function clearBookImage() {
-      sylImageBase64 = null;
-      document.getElementById('sylPreviewWrap').style.display = 'none';
-      document.getElementById('sylCamInput').value = '';
-      document.getElementById('sylFileInput').value = '';
-    }
-
-    async function scanBookImage() {
-      clearGlobalAlert();
-      if (!sylImageBase64) return;
-      const btn = document.getElementById('btnScanBook');
-      btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> ${t('msgChecking')}`;
-
-      const medium = document.getElementById('sylMedium').value;
-      const prompt = `Inspect this Indian school textbook image (either a Front Cover OR a Table of Contents / Index page).
-Selected Medium: ${medium}.
-1. Extract exact printed details: "class_name", "subject", "book_title", "author", and "publisher".
-2. Write a detailed 3-4 sentence "book_summary" in the language of the selected Medium (${medium}).
-3. For "chapters": transcribe every chapter if Index page; if Front Cover, provide its complete standard syllabus chapter list in the subject's primary script.
-Return valid JSON ONLY:
-{"class_name":"","subject":"","book_title":"","author":"","publisher":"","book_summary":"","chapters":[]}`;
-
-      try {
-        const raw = await callGeminiAPI(prompt, sylImageBase64, true, 15000);
-        const parsed = extractJSON(raw);
-
-        document.getElementById('detClass').value = parsed.class_name || '';
-        document.getElementById('detSubject').value = parsed.subject || '';
-        document.getElementById('detBookTitle').value = parsed.book_title || '';
-        document.getElementById('detAuthor').value = parsed.author || '';
-        document.getElementById('detPublisher').value = parsed.publisher || '';
-
-        const overviewCard = document.getElementById('bookOverviewCard');
-        if (parsed.book_summary) {
-          document.getElementById('bookOverviewText').textContent = parsed.book_summary;
-          overviewCard.style.display = 'block';
+        const data = await res.json();
+        if (res.ok && !data.error) {
+          const modelName = data.model || data.modelVersion || 'gemini-3-flash-preview';
+          box.className = 'status-banner success';
+          box.textContent = `✅ Netlify Secure Server पूरी तरह सक्रिय है! (Model: ${modelName})`;
         } else {
-          overviewCard.style.display = 'none';
+          throw new Error(data.error?.message || data.error || 'Connection Failed');
         }
-
-        detectedChapters = (parsed.chapters || []).map(ch => ({ title: ch, checked: true }));
-        renderChaptersList();
-        document.getElementById('sylStep2').style.display = 'block';
-        document.getElementById('sylStep2').scrollIntoView({ behavior: 'smooth' });
       } catch (err) {
-        showGlobalAlert('❌ ' + err.message);
+        box.className = 'status-banner error';
+        box.textContent = '❌ त्रुटि: ' + err.message;
+      }
+    }
+
+    function getOutputLanguageInstruction() {
+      const lang = document.getElementById('uiLang').value;
+      if (lang === 'en') return 'Write all headings and explanations in clear English.';
+      if (lang === 'hinglish') return 'Write explanations in clear Hinglish (Hindi written in Roman script mixed with simple English terms).';
+      return 'सभी शीर्षक, निर्देश और व्याख्या सरल और स्पष्ट हिंदी (Devanagari) में लिखें।';
+    }
+
+    // 1. Run Syllabus Designer
+    async function runSyllabusAI() {
+      if (!state.syl.file) {
+        alert('कृपया पहले किताब के कवर या विषय-सूची (Index) की फोटो चुनें।');
+        return;
+      }
+      const btn = document.getElementById('syl-btn');
+      const loader = document.getElementById('syl-loader');
+      const outBox = document.getElementById('syl-output');
+      const resultEl = document.getElementById('syl-result');
+
+      btn.disabled = true;
+      loader.style.display = 'block';
+      outBox.style.display = 'none';
+
+      try {
+        const b64 = await compressImageToBase64(state.syl.file, 1200, 0.82, false);
+        const cls = document.getElementById('syl-class').value;
+        const med = document.getElementById('syl-medium').value;
+        const ses = document.getElementById('syl-session').value;
+        const school = document.getElementById('schoolAddressText').textContent;
+
+        const prompt = `You are an expert academic planner for "${school}" (rural English/Hindi medium school).
+Analyze the uploaded book cover or index image carefully.
+Target Class/Room: ${cls}
+Medium: ${med}
+Academic Calendar Structure: ${ses}
+${getOutputLanguageInstruction()}
+
+Create a practical, well-structured syllabus plan:
+1. 📚 किताब का परिचय व निकाले गए सभी पाठों की सूची (Extracted Book Details & Chapter List)
+2. 📅 माह-वार शिक्षण योजना (July: Previous class FLN revision | Aug-Sept: Quarterly syllabus | Oct-Dec: Half-Yearly syllabus | Jan-April: Annual syllabus)
+3. 🎒 Saturday Bagless Day Activities & Multi-Grade Classroom Tips (how to manage combined classes smoothly).`;
+
+        const reply = await callServerAI(prompt, b64, 0.3);
+        resultEl.innerHTML = formatMarkdown(reply);
+        outBox.style.display = 'block';
+      } catch (err) {
+        alert('त्रुटि: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = t('scanBookBtn');
+        loader.style.display = 'none';
       }
     }
 
-    function renderChaptersList() {
-      const container = document.getElementById('chaptersContainer');
-      container.innerHTML = '';
-      let count = 0;
-      detectedChapters.forEach((ch, idx) => {
-        if (ch.checked) count++;
-        const div = document.createElement('div');
-        div.className = 'chapter-item';
-        div.innerHTML = `
-          <input type="checkbox" ${ch.checked ? 'checked' : ''} onchange="toggleChapter(${idx}, this.checked)" />
-          <input type="text" value="${ch.title.replace(/"/g, '&quot;')}" onchange="updateChapterTitle(${idx}, this.value)" style="border:none; background:transparent; padding:2px; font-weight:500;" />
-        `;
-        container.appendChild(div);
-      });
-      document.getElementById('selectedCount').textContent = count;
-    }
-
-    function toggleChapter(idx, val) {
-      detectedChapters[idx].checked = val;
-      document.getElementById('selectedCount').textContent = detectedChapters.filter(c => c.checked).length;
-    }
-    function updateChapterTitle(idx, val) { detectedChapters[idx].title = val; }
-    function toggleAllChapters(val) { detectedChapters.forEach(c => c.checked = val); renderChaptersList(); }
-    function addCustomChapter() {
-      const inp = document.getElementById('newChapterInput');
-      if (inp.value.trim()) {
-        detectedChapters.push({ title: inp.value.trim(), checked: true });
-        inp.value = '';
-        renderChaptersList();
+    // 2. Run Exam Paper Generator
+    async function runExamAI() {
+      const topics = document.getElementById('exam-topics').value.trim();
+      if (!state.exam.file && !topics) {
+        alert('कृपया पाठ की फोटो अपलोड करें या नीचे पाठों का नाम लिखें।');
+        return;
       }
-    }
+      const btn = document.getElementById('exam-btn');
+      const loader = document.getElementById('exam-loader');
+      const outBox = document.getElementById('exam-output');
+      const resultEl = document.getElementById('exam-result');
 
-    async function generateSyllabusAndWorksheet() {
-      clearGlobalAlert();
-      const selected = detectedChapters.filter(c => c.checked).map(c => c.title);
-      if (selected.length === 0) return;
-
-      const cls = document.getElementById('detClass').value.trim();
-      const subj = document.getElementById('detSubject').value.trim();
-      const book = document.getElementById('detBookTitle').value.trim();
-      const author = document.getElementById('detAuthor').value.trim();
-      const publisher = document.getElementById('detPublisher').value.trim();
-      const medium = document.getElementById('sylMedium').value;
-      const session = document.getElementById('sylSession').value;
-
-      document.getElementById('examClass').value = cls;
-      document.getElementById('examSubject').value = subj;
-      document.getElementById('examBookTitle').value = book;
-      const ovText = document.getElementById('bookOverviewText').textContent;
-      if (ovText) {
-        document.getElementById('examBookOverviewText').textContent = ovText;
-        document.getElementById('examBookOverviewCard').style.display = 'block';
-      }
-      examChapters = detectedChapters.map(c => ({ title: c.title, checked: c.checked }));
-      renderExamChaptersList();
-
-      document.getElementById('chkContext').value = `${cls} - ${subj} (${book})`;
-
-      const btn = document.getElementById('btnGenSyllabus');
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> ${t('msgChecking')}`;
-
-      const prompt = `Create a structured annual academic syllabus AND a student practice worksheet.
-Class: ${cls} | Subject: ${subj} | Book: ${book} | Author: ${author} | Publisher: ${publisher} | Medium: ${medium} | Session: ${session}
-Approved Chapters ONLY:
-${selected.map((c, i) => `${i + 1}. ${c}`).join('\n')}
-Divide across July (Revision), Aug–Sep (Quarterly), Oct–Dec (Half-Yearly), Jan–Apr (Annual) + Saturday Bagless activities, then add a concise Practice Worksheet.`;
+      loader.style.display = 'block';
+      outBox.style.display = 'none';
 
       try {
-        const result = await callGeminiAPI(prompt, null, false, 15000);
-        document.getElementById('printSchoolName1').textContent = document.getElementById('schoolTitle').textContent;
-        document.getElementById('printSchoolAddr1').textContent = document.getElementById('schoolAddr').textContent;
-        document.getElementById('printSylMeta').textContent = `${cls} | ${subj} | ${book} (${publisher})`;
-        document.getElementById('syllabusOutputContent').textContent = result;
-        document.getElementById('sylStep3').style.display = 'block';
-        document.getElementById('sylStep3').scrollIntoView({ behavior: 'smooth' });
+        const b64 = state.exam.file ? await compressImageToBase64(state.exam.file, 1280, 0.84, false) : null;
+        const examType = document.getElementById('exam-type').value;
+        const subj = document.getElementById('exam-subject').value || 'General Subject';
+        const marks = document.getElementById('exam-marks').value;
+        const school = document.getElementById('schoolAddressText').textContent;
+
+        const prompt = `Create a clean, printable school examination paper for "${school}".
+Exam: ${examType}
+Class & Subject: ${subj}
+Marks & Medium: ${marks}
+Topics / Instructions: ${topics || 'Based on the attached textbook page/index'}
+${getOutputLanguageInstruction()}
+
+Format cleanly into TWO clear sections:
+SECTION A: QUESTION PAPER (with School Header, Time, Max Marks, and balanced sections: Objective/MCQ, Fill in the Blanks, True/False, Short Answer, Long Answer).
+SECTION B: SEPARATE ANSWER KEY (उत्तर कुंजी — complete answers for every single question for teacher evaluation).`;
+
+        const reply = await callServerAI(prompt, b64, 0.3);
+        resultEl.innerHTML = formatMarkdown(reply);
+        outBox.style.display = 'block';
       } catch (err) {
-        showGlobalAlert('❌ ' + err.message);
+        alert('त्रुटि: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = t('genSylBtn');
+        loader.style.display = 'none';
       }
     }
 
-    /* ==================== MODULE 2: EXAM PAPER GENERATOR ==================== */
-    async function handleExamBookImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      clearGlobalAlert();
-      try {
-        const { dataUrl, base64 } = await compressImageFile(file, 960, 0.76);
-        examBookImageBase64 = base64;
-        document.getElementById('examPreviewImg').src = dataUrl;
-        document.getElementById('examPreviewWrap').style.display = 'block';
-      } catch (err) {
-        showGlobalAlert(err.message);
+    // 3. Run High-Precision Notebook Checker
+    async function runCheckerAI() {
+      if (!state.chk.file) {
+        alert('कृपया पहले बच्चे की कॉपी की फोटो चुनें।');
+        return;
       }
-    }
+      const btn = document.getElementById('chk-btn');
+      const loader = document.getElementById('chk-loader');
+      const outBox = document.getElementById('chk-output');
+      const resultEl = document.getElementById('chk-result');
 
-    function clearExamBookImage() {
-      examBookImageBase64 = null;
-      document.getElementById('examPreviewWrap').style.display = 'none';
-      document.getElementById('examCamInput').value = '';
-      document.getElementById('examFileInput').value = '';
-    }
-
-    async function scanExamBookImage() {
-      clearGlobalAlert();
-      if (!examBookImageBase64) return;
-      const btn = document.getElementById('btnScanExamBook');
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> ${t('msgChecking')}`;
-
-      const paperLang = document.getElementById('examLang').value;
-      const prompt = `Inspect this Indian school textbook image (Front Cover OR Table of Contents / Index page).
-1. Extract exact printed details: "class_name", "subject", "book_title", "author", "publisher", and "primary_language" (e.g. Hindi, English, Marathi, etc.).
-2. Write a detailed 3-4 sentence "book_summary" in ${paperLang} describing the book's publisher/series, NEP 2020 alignment, and key topics.
-3. For "chapters": transcribe every chapter if Index page; if Front Cover, provide its complete standard syllabus chapter list in the subject's primary script.
-Return valid JSON ONLY:
-{"class_name":"","subject":"","book_title":"","author":"","publisher":"","primary_language":"","book_summary":"","chapters":[]}`;
+      loader.style.display = 'block';
+      outBox.style.display = 'none';
 
       try {
-        const raw = await callGeminiAPI(prompt, examBookImageBase64, true, 15000);
-        const parsed = extractJSON(raw);
+        const isStrict = state.chk.mode === 'strict';
+        // Strict mode uses 1600px + 0.90 quality + contrast boost for faint pencil strokes & matras
+        const b64 = await compressImageToBase64(
+          state.chk.file,
+          isStrict ? 1600 : 960,
+          isStrict ? 0.90 : 0.72,
+          isStrict
+        );
 
-        document.getElementById('examClass').value = parsed.class_name || '';
-        document.getElementById('examSubject').value = parsed.subject || '';
-        document.getElementById('examBookTitle').value = parsed.book_title || '';
+        const subj = document.getElementById('chk-subject').value;
+        const student = document.getElementById('chk-student').value.trim();
+        const maxMarks = document.getElementById('chk-maxmarks').value;
+        const refAnswer = document.getElementById('chk-ref').value.trim();
 
-        if (parsed.primary_language) {
-          const langSel = document.getElementById('examLang');
-          for (const opt of langSel.options) {
-            if (opt.value.toLowerCase() === parsed.primary_language.toLowerCase()) {
-              langSel.value = opt.value;
-              break;
-            }
-          }
-        }
-
-        const ovCard = document.getElementById('examBookOverviewCard');
-        if (parsed.book_summary) {
-          const metaLine = [parsed.author ? `लेखक: ${parsed.author}` : '', parsed.publisher ? `प्रकाशक: ${parsed.publisher}` : ''].filter(Boolean).join(' | ');
-          document.getElementById('examBookOverviewText').textContent = metaLine ? `${parsed.book_summary}\n(${metaLine})` : parsed.book_summary;
-          ovCard.style.display = 'block';
+        let subjectRules = '';
+        if (subj === 'hindi') {
+          subjectRules = `HINDI STRICT AUDIT RULES:
+- Inspect EVERY single Hindi word character-by-character for matra errors: ि vs ी, ु vs ू, े vs ै, ो vs ौ, ृ, अनुस्वार (ं) vs चंद्रबिंदु (ँ) vs विसर्ग (ः).
+- Check consonant confusions: श / ष / स, ड़ / ढ़ / ड / ढ, ब / व, छ / क्ष, त्र, ज्ञ, half-letters (संयुक्ताक्षर), and missing पूर्ण विराम (।).
+- Do NOT auto-correct a misspelled Hindi word while reading! If the child wrote "विध्यालय" or "क्युकी" or "अच्छा" wrongly, quote the exact wrong word first.`;
+        } else if (subj === 'english') {
+          subjectRules = `ENGLISH STRICT AUDIT RULES:
+- Inspect EVERY word letter-by-letter for spelling mistakes (e.g., recieved, becoz, thier, skool, writting).
+- Check capitalization at the start of sentences and for proper nouns, singular/plural, articles (a/an/the), verb tense, prepositions, and full stops/question marks.`;
+        } else if (subj === 'math') {
+          subjectRules = `MATHEMATICS STRICT AUDIT RULES:
+- Check EVERY line and step of calculation independently (+, -, ×, ÷, carry-over, borrowing, place value, decimal alignment, fractions, formulas, and units like cm, m, kg, ₹).
+- Even if the final answer looks close, flag any wrong intermediate step or missing unit.`;
         } else {
-          ovCard.style.display = 'none';
+          subjectRules = `GENERAL SUBJECT AUDIT RULES:
+- Check factual accuracy, spelling/matra mistakes, and sentence clarity line by line.`;
         }
 
-        examChapters = (parsed.chapters || []).map(ch => ({ title: ch, checked: true }));
-        renderExamChaptersList();
-        document.getElementById('examChaptersSection').scrollIntoView({ behavior: 'smooth' });
+        const prompt = `You are a strict, eagle-eyed school teacher auditing a student's handwritten notebook.
+Student: ${student || 'Not specified'}
+Subject Focus: ${subj.toUpperCase()}
+Reference Question/Answer provided by teacher: ${refAnswer || 'Read the question from the notebook image itself'}
+Scoring: ${maxMarks === 'none' ? 'Do not assign numerical marks' : 'Assign fair marks out of ' + maxMarks}
+${getOutputLanguageInstruction()}
+
+CRITICAL ANTI-AUTO-CORRECT INSTRUCTION:
+Most AIs accidentally mentally auto-correct student mistakes when reading handwriting. YOU MUST NOT DO THAT.
+Read every single line slowly, word-by-word, character-by-character, and catch EVERY mistake—do NOT stop after 2-3 errors!
+
+${subjectRules}
+
+Provide the audit in these 4 clean sections:
+### 1. 📝 कॉपी में जैसा लिखा है (Verbatim Reading)
+(Transcribe line-by-line what is actually written in the notebook, keeping the student's exact mistakes visible.)
+
+### 2. ❌ पकड़ी गई सभी गलतियाँ और सुधार (Line-by-Line Mistake List)
+(List EVERY mistake found across all lines in the format: • पंक्ति X: [गलत लिखा हुआ] ➔ [सही रूप] — (गलती का कारण: मात्रा / स्पेलिंग / गणना / तथ्य)। यदि कोई लाइन पूरी तरह सही है तो लिखें "✅ सही है"।)
+
+### 3. ✅ शुद्ध उत्तर (छात्र के अभ्यास के लिए)
+(Write the clean, 100% error-free version of the answer.)
+
+### 4. 📊 मूल्यांकन और शिक्षक टिप्पणी
+(${maxMarks === 'none' ? 'Give constructive feedback' : 'Give suggested marks out of ' + maxMarks + ' based on accuracy'} and a short encouraging remark for the student.)`;
+
+        // Low temperature (0.1) prevents creative guessing and enforces strict literal inspection
+        const reply = await callServerAI(prompt, b64, 0.1);
+        resultEl.innerHTML = formatMarkdown(reply);
+        outBox.style.display = 'block';
       } catch (err) {
-        showGlobalAlert('❌ ' + err.message);
+        alert('त्रुटि: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = t('scanExamBookBtn');
+        loader.style.display = 'none';
       }
     }
 
-    function renderExamChaptersList() {
-      const container = document.getElementById('examChaptersContainer');
-      container.innerHTML = '';
-      let count = 0;
-      examChapters.forEach((ch, idx) => {
-        if (ch.checked) count++;
-        const div = document.createElement('div');
-        div.className = 'chapter-item';
-        div.innerHTML = `
-          <input type="checkbox" ${ch.checked ? 'checked' : ''} onchange="toggleExamChapter(${idx}, this.checked)" />
-          <input type="text" value="${ch.title.replace(/"/g, '&quot;')}" onchange="updateExamChapterTitle(${idx}, this.value)" style="border:none; background:transparent; padding:2px; font-weight:500;" />
-        `;
-        container.appendChild(div);
+    // Simple Safe Markdown Formatter
+    function formatMarkdown(text) {
+      let safe = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      safe = safe.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+      safe = safe.replace(/^## (.*$)/gim, '<h3>$1</h3>');
+      safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      return safe;
+    }
+
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('✅ पूरा परिणाम कॉपी हो गया है! अब आप इसे WhatsApp या Word में पेस्ट कर सकते हैं।');
       });
-      document.getElementById('examSelectedCount').textContent = count;
-    }
-
-    function toggleExamChapter(idx, val) {
-      examChapters[idx].checked = val;
-      document.getElementById('examSelectedCount').textContent = examChapters.filter(c => c.checked).length;
-    }
-    function updateExamChapterTitle(idx, val) { examChapters[idx].title = val; }
-    function toggleAllExamChapters(val) { examChapters.forEach(c => c.checked = val); renderExamChaptersList(); }
-    function addCustomExamChapter() {
-      const inp = document.getElementById('examNewChapterInput');
-      if (inp.value.trim()) {
-        examChapters.push({ title: inp.value.trim(), checked: true });
-        inp.value = '';
-        renderExamChaptersList();
-      }
-    }
-
-    async function generateExamPaper() {
-      clearGlobalAlert();
-      const selected = examChapters.filter(c => c.checked).map(c => c.title);
-      if (selected.length === 0) {
-        showGlobalAlert('कृपया पहले किताब स्कैन करें या कम से कम एक पाठ चुनें/जोड़ें।');
-        return;
-      }
-
-      const cls = document.getElementById('examClass').value.trim();
-      const subj = document.getElementById('examSubject').value.trim();
-      const book = document.getElementById('examBookTitle').value.trim();
-      const term = document.getElementById('examTerm').value;
-      const marks = document.getElementById('examMarks').value;
-      const time = document.getElementById('examTime').value;
-      const lang = document.getElementById('examLang').value;
-      const extraNote = document.getElementById('examExtraNote').value.trim();
-      const qtypes = Array.from(document.querySelectorAll('.qtype:checked')).map(cb => cb.value);
-
-      if (qtypes.length === 0) {
-        showGlobalAlert('कृपया कम से कम एक प्रश्न का प्रकार (Type of Questions) चुनें।');
-        return;
-      }
-
-      const btn = document.getElementById('btnGenExam');
-      btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> ${t('msgChecking')}`;
-
-      const prompt = `Create a formal Indian school Question Paper AND a completely separate Answer Sheet (Answer Key) in ${lang}.
-Class: ${cls} | Subject: ${subj} | Book: ${book} | Exam Term: ${term}
-Total Marks: ${marks} | Time Duration: ${time}
-Selected Question Types: ${qtypes.join(', ')}
-${extraNote ? `Special Instructions: ${extraNote}` : ''}
-
-Selected Chapters ONLY:
-${selected.map((c, i) => `${i + 1}. ${c}`).join('\n')}
-
-Strict Rules:
-1. "question_paper": Must contain ONLY sections, clear instructions, marks per section summing up exactly to ${marks}, and questions. Do NOT include any answers inside "question_paper".
-2. "answer_key": Must contain the complete, well-numbered Answer Sheet matching every question and sub-question of the Question Paper.
-
-Return valid JSON ONLY:
-{"question_paper":"","answer_key":""}`;
-
-      try {
-        const raw = await callGeminiAPI(prompt, null, true, 15000);
-        const parsed = extractJSON(raw);
-
-        document.getElementById('printSchoolName2').textContent = document.getElementById('schoolTitle').textContent;
-        document.getElementById('printSchoolAddr2').textContent = document.getElementById('schoolAddr').textContent;
-        document.getElementById('printExamMeta').textContent = `${term} | ${cls} | ${subj}${book ? ` (${book})` : ''} | पूर्णांक (Marks): ${marks} | समय (Time): ${time}`;
-
-        document.getElementById('examPaperView').textContent = parsed.question_paper || '';
-        document.getElementById('examAnswerView').textContent = parsed.answer_key || '';
-        showExamView('paper');
-        document.getElementById('examOutputCard').style.display = 'block';
-        document.getElementById('examOutputCard').scrollIntoView({ behavior: 'smooth' });
-      } catch (err) {
-        showGlobalAlert('❌ ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t('genExamBtn');
-      }
-    }
-
-    function showExamView(type) {
-      currentExamView = type;
-      const isPaper = type === 'paper';
-      document.getElementById('examPaperView').style.display = isPaper ? 'block' : 'none';
-      document.getElementById('examAnswerView').style.display = isPaper ? 'none' : 'block';
-      document.getElementById('studentMetaStrip').style.display = isPaper ? 'flex' : 'none';
-
-      const badge = document.getElementById('printDocRoleBadge');
-      if (isPaper) {
-        badge.textContent = 'QUESTION PAPER / प्रश्न पत्र';
-        badge.classList.remove('ans');
-        document.getElementById('btnViewPaper').className = 'btn btn-primary btn-sm';
-        document.getElementById('btnViewAnswer').className = 'btn btn-outline btn-sm';
-      } else {
-        badge.textContent = 'ANSWER SHEET / अलग उत्तर कुंजी (TEACHER COPY)';
-        badge.classList.add('ans');
-        document.getElementById('btnViewPaper').className = 'btn btn-outline btn-sm';
-        document.getElementById('btnViewAnswer').className = 'btn btn-success btn-sm';
-      }
-    }
-
-    function copyCurrentExamView() {
-      const targetId = currentExamView === 'paper' ? 'examPaperView' : 'examAnswerView';
-      copyText(targetId);
-    }
-
-    /* ==================== MODULE 3: SMART NOTEBOOK CHECKER ==================== */
-    function drawMistakesOnCanvas(canvas, imgSource, mistakes) {
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (imgSource) ctx.drawImage(imgSource, 0, 0, canvas.width, canvas.height);
-
-      mistakes.forEach((m, i) => {
-        if (Array.isArray(m.box_2d) && m.box_2d.length === 4) {
-          const [ymin, xmin, ymax, xmax] = m.box_2d;
-          const x = (xmin / 1000) * canvas.width;
-          const y = (ymin / 1000) * canvas.height;
-          const w = ((xmax - xmin) / 1000) * canvas.width;
-          const h = ((ymax - ymin) / 1000) * canvas.height;
-
-          ctx.strokeStyle = '#dc2626';
-          ctx.lineWidth = Math.max(3, canvas.width / 200);
-          ctx.strokeRect(x, y, w, h);
-
-          const labelText = m.correct_text ? `${i + 1}: ${m.correct_text}` : String(i + 1);
-          ctx.font = 'bold 14px sans-serif';
-          const textW = ctx.measureText(labelText).width + 10;
-          const tagY = Math.max(0, y - 22);
-          ctx.fillStyle = '#dc2626';
-          ctx.fillRect(x, tagY, textW, 22);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillText(labelText, x + 5, tagY + 16);
-        }
-      });
-    }
-
-    function renderMistakesCards(mistakes, summary) {
-      document.getElementById('chkSummaryBox').textContent = summary || 'Done';
-      const listEl = document.getElementById('chkMistakesList');
-      if (!mistakes || mistakes.length === 0) {
-        listEl.innerHTML = `<div class="alert alert-success">${t('msgNoMistakes')}</div>`;
-      } else {
-        listEl.innerHTML = mistakes.map((m, i) => `
-          <div class="mistake-card">
-            <strong>#${i + 1} ${t('msgWrong')}</strong> <span style="color:#dc2626; text-decoration:line-through;">${m.wrong_text}</span>
-            &nbsp;➡️&nbsp; <strong>${t('msgRight')}</strong> <span style="color:#16a34a; font-weight:700;">${m.correct_text}</span>
-            ${m.reason ? `<div style="margin-top:3px; color:#334155;">💡 ${m.reason}</div>` : ''}
-          </div>
-        `).join('');
-      }
-      document.getElementById('chkResultsArea').style.display = 'block';
-    }
-
-    async function handleNotebookImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      stopLiveCamera();
-      clearGlobalAlert();
-      try {
-        const { base64, img } = await compressImageFile(file, 840, 0.72);
-        chkImageBase64 = base64;
-        chkImageObj = img;
-
-        const canvas = document.getElementById('notebookCanvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
-        canvas.getContext('2d').drawImage(img, 0, 0);
-
-        document.getElementById('chkPreviewWrap').style.display = 'block';
-        document.getElementById('chkResultsArea').style.display = 'none';
-        evaluateNotebook();
-      } catch (err) {
-        showGlobalAlert(err.message);
-      }
-    }
-
-    async function evaluateNotebook() {
-      clearGlobalAlert();
-      if (!chkImageBase64) return;
-      const btn = document.getElementById('btnCheckCopy');
-      btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span> ${t('msgChecking')}`;
-      const t0 = performance.now();
-
-      const ctxInfo = document.getElementById('chkContext').value;
-      const lang = document.getElementById('chkLang').value;
-
-      const prompt = `Fast teacher check of student notebook (${ctxInfo}). Language: ${lang}.
-Find spelling, matra, grammar, or math errors. Keep reason very brief (max 8 words).
-Return JSON: {"summary":"short remark","mistakes":[{"wrong_text":"","correct_text":"","reason":"","box_2d":[ymin,xmin,ymax,xmax]}]}`;
-
-      try {
-        const raw = await callGeminiAPI(prompt, chkImageBase64, true, 12000);
-        const parsed = extractJSON(raw);
-        const sec = ((performance.now() - t0) / 1000).toFixed(1);
-
-        const canvas = document.getElementById('notebookCanvas');
-        const mistakes = parsed.mistakes || [];
-        drawMistakesOnCanvas(canvas, chkImageObj, mistakes);
-        renderMistakesCards(mistakes, `⚡ (${sec}s) ${parsed.summary || ''}`);
-      } catch (err) {
-        showGlobalAlert('❌ ' + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t('checkCopyBtn');
-      }
-    }
-
-    function getFrameThumbnail(video) {
-      const c = document.createElement('canvas');
-      c.width = 32; c.height = 24;
-      const ctx = c.getContext('2d');
-      ctx.drawImage(video, 0, 0, 32, 24);
-      const d = ctx.getImageData(0, 0, 32, 24).data;
-      const gray = new Uint8Array(32 * 24);
-      for (let i = 0, j = 0; i < d.length; i += 4, j++) {
-        gray[j] = (d[i] + d[i + 1] + d[i + 2]) / 3;
-      }
-      return gray;
-    }
-
-    function computeFrameDiff(a, b) {
-      if (!a || !b || a.length !== b.length) return 100;
-      let sum = 0;
-      for (let i = 0; i < a.length; i++) sum += Math.abs(a[i] - b[i]);
-      return sum / a.length;
-    }
-
-    async function toggleLiveCamera() {
-      if (liveLoopActive) {
-        stopLiveCamera();
-        return;
-      }
-      clearGlobalAlert();
-      document.getElementById('chkPreviewWrap').style.display = 'none';
-      try {
-        liveStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        });
-        const video = document.getElementById('liveVideo');
-        video.srcObject = liveStream;
-        await video.play();
-
-        lastScannedThumb = null;
-        forceNextLiveScan = true;
-        document.getElementById('liveCamWrap').style.display = 'block';
-        liveLoopActive = true;
-        runLiveScanLoop();
-      } catch (err) {
-        showGlobalAlert('❌ Camera access error: ' + err.message);
-      }
-    }
-
-    function forceLiveRescan() {
-      forceNextLiveScan = true;
-    }
-
-    function stopLiveCamera() {
-      liveLoopActive = false;
-      if (liveStream) {
-        liveStream.getTracks().forEach(tr => tr.stop());
-        liveStream = null;
-      }
-      document.getElementById('liveCamWrap').style.display = 'none';
-    }
-
-    async function runLiveScanLoop() {
-      const video = document.getElementById('liveVideo');
-      const overlay = document.getElementById('liveOverlayCanvas');
-      const statusBadge = document.getElementById('liveStatusBadge');
-      const latencyBadge = document.getElementById('liveLatencyBadge');
-      const offscreen = document.createElement('canvas');
-
-      while (liveLoopActive) {
-        if (video.readyState >= 2 && !liveReqInFlight) {
-          const currThumb = getFrameThumbnail(video);
-          const diff = computeFrameDiff(currThumb, lastScannedThumb);
-
-          if (forceNextLiveScan || diff > 18) {
-            forceNextLiveScan = false;
-            statusBadge.textContent = '● SCANNING PAGE...';
-            await new Promise(r => setTimeout(r, 650));
-            if (!liveLoopActive) break;
-
-            liveReqInFlight = true;
-            const t0 = performance.now();
-            try {
-              const scale = Math.min(1, 640 / (video.videoWidth || 640));
-              offscreen.width = Math.round(video.videoWidth * scale);
-              offscreen.height = Math.round(video.videoHeight * scale);
-              offscreen.getContext('2d').drawImage(video, 0, 0, offscreen.width, offscreen.height);
-
-              overlay.width = offscreen.width;
-              overlay.height = offscreen.height;
-
-              const base64Frame = offscreen.toDataURL('image/jpeg', 0.65).split(',')[1];
-              const lang = document.getElementById('chkLang').value;
-              const prompt = `Real-time notebook error detector (${lang}). Find obvious spelling/matra/math errors ONLY. Max 6 items.
-Return JSON: {"summary":"1 line","mistakes":[{"wrong_text":"","correct_text":"","reason":"","box_2d":[ymin,xmin,ymax,xmax]}]}`;
-
-              const raw = await callGeminiAPI(prompt, base64Frame, true, 10000);
-              if (!liveLoopActive) break;
-
-              const parsed = extractJSON(raw);
-              const sec = ((performance.now() - t0) / 1000).toFixed(1);
-              lastScannedThumb = getFrameThumbnail(video);
-
-              statusBadge.textContent = '✓ PAGE SCANNED (TURN PAGE)';
-              latencyBadge.textContent = `⚡ ${sec}s`;
-
-              lastLiveMistakes = parsed.mistakes || [];
-              lastLiveSummary = parsed.summary || '';
-              lastLiveCanvasSnapshot = offscreen.toDataURL('image/jpeg', 0.85);
-
-              drawMistakesOnCanvas(overlay, null, lastLiveMistakes);
-              renderMistakesCards(lastLiveMistakes, `🎥 Live (${sec}s): ${lastLiveSummary}`);
-            } catch (err) {
-              stopLiveCamera();
-              showGlobalAlert('❌ ' + err.message);
-              break;
-            } finally {
-              liveReqInFlight = false;
-            }
-          } else {
-            statusBadge.textContent = '✓ PAGE SCANNED (QUOTA SAVED)';
-          }
-        }
-        await new Promise(r => setTimeout(r, 900));
-      }
-    }
-
-    function captureLiveToStatic() {
-      if (!lastLiveCanvasSnapshot) return;
-      stopLiveCamera();
-      const img = new Image();
-      img.onload = () => {
-        chkImageObj = img;
-        chkImageBase64 = lastLiveCanvasSnapshot.split(',')[1];
-        const canvas = document.getElementById('notebookCanvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
-        drawMistakesOnCanvas(canvas, img, lastLiveMistakes);
-        document.getElementById('chkPreviewWrap').style.display = 'block';
-        renderMistakesCards(lastLiveMistakes, lastLiveSummary);
-      };
-      img.src = lastLiveCanvasSnapshot;
-    }
-
-    function resetNotebookChecker() {
-      stopLiveCamera();
-      chkImageBase64 = null;
-      chkImageObj = null;
-      document.getElementById('chkPreviewWrap').style.display = 'none';
-      document.getElementById('chkResultsArea').style.display = 'none';
-      document.getElementById('chkCamInput').value = '';
-      document.getElementById('chkFileInput').value = '';
-    }
-
-    function copyText(id) {
-      navigator.clipboard.writeText(document.getElementById(id).textContent);
-      showGlobalAlert('✅ Copied!', 'success');
-    }
-
-    function downloadBackup() {
-      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      a.click();
     }
   </script>
 </body>
