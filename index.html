@@ -179,8 +179,6 @@
 
     .result-content { font-size: 0.94rem; color: #0f172a; white-space: pre-wrap; line-height: 1.7; }
     .result-content h3 { color: var(--primary-dark); margin: 14px 0 6px; font-size: 1.02rem; }
-    .err-highlight { background: #fee2e2; color: #991b1b; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
-    .ok-highlight { background: #dcfce7; color: #166534; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
 
     /* Loader */
     .loader {
@@ -239,7 +237,7 @@
       <div class="header-actions">
         <button class="pill-btn btn-save" onclick="installAppPrompt()">📥 ऐप सेव करें</button>
         <button class="pill-btn btn-server" onclick="openServerModal()">🛡️ Server AI ✓</button>
-        <select id="uiLang" class="lang-select" onchange="updateUILang()">
+        <select id="uiLang" class="lang-select">
           <option value="hi">🌐 हिंदी (Hindi)</option>
           <option value="en">🌐 English</option>
           <option value="hinglish">🌐 Hinglish</option>
@@ -625,24 +623,14 @@
       });
     }
 
-    // Call Netlify Secure Function
+    // Call Netlify Secure Function (Sends promptText & imageBase64 expected by gemini.js)
     async function callServerAI(promptText, imageBase64 = null, temperature = 0.3) {
-      const parts = [{ text: promptText }];
-      if (imageBase64) {
-        parts.push({
-          inlineData: {
-            mimeType: 'image/jpeg',
-            data: imageBase64
-          }
-        });
-      }
-
       const payload = {
-        contents: [{ role: 'user', parts }],
-        generationConfig: {
-          temperature: temperature,
-          maxOutputTokens: 4096
-        }
+        promptText: promptText,
+        imageBase64: imageBase64 || null,
+        mimeType: imageBase64 ? 'image/jpeg' : null,
+        temperature: temperature,
+        maxOutputTokens: 4096
       };
 
       const res = await fetch('/.netlify/functions/gemini', {
@@ -657,9 +645,12 @@
       }
 
       const text =
-        data.candidates?.[0]?.content?.parts?.map(p => p.text).join('') ||
         data.text ||
-        data.reply;
+        data.result ||
+        data.reply ||
+        data.output ||
+        data.response ||
+        data.candidates?.[0]?.content?.parts?.map(p => p.text).join('');
 
       if (!text) throw new Error('AI से कोई उत्तर प्राप्त नहीं हुआ।');
       return text;
@@ -683,8 +674,9 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             action: 'test',
-            contents: [{ role: 'user', parts: [{ text: 'Reply with ONLY: OK' }] }],
-            generationConfig: { maxOutputTokens: 10 }
+            promptText: 'Reply with ONLY: OK',
+            temperature: 0.1,
+            maxOutputTokens: 10
           })
         });
         const data = await res.json();
@@ -815,7 +807,6 @@ SECTION B: SEPARATE ANSWER KEY (उत्तर कुंजी — complete ans
 
       try {
         const isStrict = state.chk.mode === 'strict';
-        // Strict mode uses 1600px + 0.90 quality + contrast boost for faint pencil strokes & matras
         const b64 = await compressImageToBase64(
           state.chk.file,
           isStrict ? 1600 : 960,
@@ -873,7 +864,6 @@ Provide the audit in these 4 clean sections:
 ### 4. 📊 मूल्यांकन और शिक्षक टिप्पणी
 (${maxMarks === 'none' ? 'Give constructive feedback' : 'Give suggested marks out of ' + maxMarks + ' based on accuracy'} and a short encouraging remark for the student.)`;
 
-        // Low temperature (0.1) prevents creative guessing and enforces strict literal inspection
         const reply = await callServerAI(prompt, b64, 0.1);
         resultEl.innerHTML = formatMarkdown(reply);
         outBox.style.display = 'block';
