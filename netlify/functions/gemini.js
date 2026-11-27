@@ -1,136 +1,142 @@
 exports.handler = async function (event) {
   const headers = {
-    "Content-Type": "application/json",
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS"
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Content-Type": "application/json",
   };
 
   if (event.httpMethod === "OPTIONS") {
-    return { statusCode: 204, headers, body: "" };
+    return { statusCode: 200, headers, body: "" };
   }
 
   if (event.httpMethod !== "POST") {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: "Method Not Allowed" }) };
-  }
-
-  // Supports primary GEMINI_API_KEY plus optional backup keys (GEMINI_API_KEY_2, GEMINI_API_KEY_3)
-  const rawKeys = [
-    process.env.GEMINI_API_KEY || "",
-    process.env.GEMINI_API_KEY_2 || "",
-    process.env.GEMINI_API_KEY_3 || ""
-  ].join(",");
-
-  const apiKeys = rawKeys
-    .split(",")
-    .map((k) => k.replace(/\s+/g, ""))
-    .filter((k) => k.length >= 20);
-
-  if (apiKeys.length === 0) {
     return {
-      statusCode: 500,
+      statusCode: 405,
       headers,
-      body: JSON.stringify({
-        error: "Netlify में GEMINI_API_KEY सेट नहीं है। Site configuration -> Environment variables में जाकर GEMINI_API_KEY जोड़ें और साइट को दोबारा Deploy करें।"
-      })
+      body: JSON.stringify({ error: "Method Not Allowed" }),
     };
   }
 
-  let payload;
   try {
-    payload = JSON.parse(event.body || "{}");
-  } catch (e) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: "Invalid JSON body" }) };
-  }
+    const body = JSON.parse(event.body || "{}");
+    const promptText =
+      body.promptText ||
+      body.contents?.[0]?.parts?.find((p) => p.text)?.text ||
+      "";
+    const imageBase64 =
+      body.imageBase64 ||
+      body.contents?.[0]?.parts?.find((p) => p.inlineData)?.inlineData?.data ||
+      null;
+    const mimeType = body.mimeType || "image/jpeg";
 
-  const { promptText, base64Image, expectJson, preferredModel } = payload;
-  if (!promptText) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: "Missing promptText" }) };
-  }
+    if (!promptText && !imageBase64) {
+      return {
+        statusCode: 400,
+        headers,
+        body: JSON.stringify({ error: "Missing promptText" }),
+      };
+    }
 
-  const parts = [{ text: promptText }];
-  if (base64Image) {
-    parts.push({ inlineData: { mimeType: "image/jpeg", data: base64Image } });
-  }
+    const keys = [
+      process.env.GEMINI_API_KEY,
+      process.env.GEMINI_API_KEY_2,
+      process.env.GEMINI_API_KEY_3,
+    ].filter(Boolean);
 
-  const defaults = [
-    "gemini-2.5-flash-lite",
-    "gemini-2.0-flash-lite",
-    "gemini-2.0-flash",
-    "gemini-2.5-flash",
-    "gemini-3-flash-preview",
-    "gemini-flash-latest"
-  ];
+    if (keys.length === 0) {
+      return {
+        statusCode: 500,
+        headers,
+        body: JSON.stringify({
+          error: "Netlify में GEMINI_API_KEY सेट नहीं है।",
+        }),
+      };
+    }
 
-  const models = preferredModel && defaults.includes(preferredModel)
-    ? [preferredModel, ...defaults.filter((m) => m !== preferredModel)]
-    : defaults;
+    // Primary + Automatic Free-Tier Fallback Models
+    const models = [
+      "gemini-3-flash-preview",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+    ];
 
-  let lastError = "Gemini API connection failed";
-  const startTime = Date.now();
+    const parts = [];
+    if (promptText) parts.push({ text: promptText });
+    if (imageBase64) {
+      parts.push({
+        inlineData: {
+          mimeType,
+          data: imageBase64,
+        },
+      });
+    }
 
-  for (const apiKey of apiKeys) {
+    const requestPayload = {
+      contents: [{ role: "user", parts }],
+      generationConfig: {
+        maxOutputTokens: body.maxOutputTokens || 4096,
+      },
+    };
+
+    let lastError = "AI सर्वर से संपर्क नहीं हो सका।";
+
     for (const model of models) {
-      if (Date.now() - startTime > 8200) break;
+      for (const apiKey of keys) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-      const genConfig = { temperature: 0.15 };
-      if (expectJson) genConfig.responseMimeType = "application/json";
-      if (model.includes("2.5")) genConfig.thinkingConfig = { thinkingBudget: 0 };
-      if (model.includes("3")) genConfig.thinkingConfig = { thinkingLevel: "minimal" };
-
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-      try {
         const response = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(7200),
-          body: JSON.stringify({ contents: [{ parts }], generationConfig: genConfig })
+          body: JSON.stringify(requestPayload),
         });
 
         const data = await response.json();
 
-        if (!response.ok) {
-          const errMsg = data?.error?.message || `HTTP ${response.status}`;
-          lastError = errMsg;
-          if (
-            response.status === 429 ||
-            errMsg.toLowerCase().includes("quota") ||
-            errMsg.toLowerCase().includes("rate") ||
-            response.status === 404 ||
-            response.status === 400
-          ) {
-            continue;
-          }
+        if (response.ok && data.candidates?.[0]?.content?.parts) {
+          const text = data.candidates[0].content.parts
+            .map((p) => p.text || "")
+            .join("");
+
+          return {
+            statusCode: 200,
+            headers,
+            body: JSON.stringify({
+              text,
+              model,
+              candidates: data.candidates,
+            }),
+          };
+        }
+
+        lastError =
+          data.error?.message || `HTTP ${response.status} (${model})`;
+
+        // High demand या मॉडल व्यस्त होने पर तुरंत अगले बैकअप मॉडल पर स्विच करें
+        if (
+          response.status === 503 ||
+          response.status === 500 ||
+          response.status === 404 ||
+          lastError.toLowerCase().includes("high demand") ||
+          lastError.toLowerCase().includes("overloaded")
+        ) {
           break;
         }
-
-        const respParts = data?.candidates?.[0]?.content?.parts || [];
-        const finalText = respParts
-          .filter((p) => !p.thought && typeof p.text === "string")
-          .map((p) => p.text)
-          .join("\n")
-          .trim();
-
-        if (!finalText) {
-          lastError = "Empty AI response";
-          continue;
-        }
-
-        return {
-          statusCode: 200,
-          headers,
-          body: JSON.stringify({ text: finalText, model })
-        };
-      } catch (err) {
-        lastError = err.name === "TimeoutError" ? "AI request timed out" : err.message;
+        // यदि कोटा (429) भरा हो तो अगली API Key आज़माएं
       }
     }
-  }
 
-  return {
-    statusCode: 502,
-    headers,
-    body: JSON.stringify({ error: lastError })
-  };
+    return {
+      statusCode: 503,
+      headers,
+      body: JSON.stringify({ error: lastError }),
+    };
+  } catch (err) {
+    return {
+      statusCode: 500,
+      headers,
+      body: JSON.stringify({ error: err.message || "Internal Server Error" }),
+    };
+  }
 };
