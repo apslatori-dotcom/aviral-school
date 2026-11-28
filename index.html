@@ -4,82 +4,86 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>AVIRAL - Breath of a School</title>
-  <meta name="theme-color" content="#16171a" />
+  <meta name="theme-color" content="#121316" />
   <style>
-    /* ==================== DYNAMIC 3-THEME COLOR SYSTEM (MATCHING UPLOADED UI IMAGES) ==================== */
+    /* ==================== 3 SEPARATE FEATURE THEMES (MATCHING UPLOADED PHOTOS 1, 2 & 3) ==================== */
+
+    /* THEME 1 (Syllabus Designer) — Photo 1: Matte Obsidian Black & Crisp Off-White Split Monochrome */
     :root, body.theme-syllabus {
-      /* Image 1: Matte Obsidian Black & Crisp Off-White Monochrome Split */
-      --bg-grad: linear-gradient(180deg, #e5e7eb 0%, #f4f4f6 45%, #ffffff 100%);
-      --topbar-bg: linear-gradient(135deg, #111215 0%, #1e2025 60%, #2b2e36 100%);
+      --bg-grad: linear-gradient(165deg, #16171b 0%, #1f2127 24%, #f4f4f6 24.3%, #ffffff 100%);
+      --topbar-bg: linear-gradient(135deg, #101114 0%, #1c1e24 65%, #272a32 100%);
       --topbar-border: rgba(255, 255, 255, 0.22);
       --card: #ffffff;
       --card-border: #d4d4d8;
+      --card-radius: 20px;
+      --card-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.16), 0 4px 10px -2px rgba(0, 0, 0, 0.08);
       --soft-panel: #f4f4f6;
       --primary: #18191c;
       --primary-dark: #09090b;
-      --primary-grad: linear-gradient(135deg, #18191c, #32353d);
+      --primary-grad: linear-gradient(135deg, #141518, #2e3138);
       --accent: #27272a;
-      --accent-dark: #18191c;
+      --accent-dark: #141518;
       --accent-grad: linear-gradient(135deg, #18191c, #3f3f46);
+      --badge-alert: #18191c;
       --dark: #111215;
       --text: #18191c;
       --muted: #52525b;
       --border: #cbd5e1;
-      --tab-wrap-bg: rgba(255, 255, 255, 0.88);
+      --tab-wrap-bg: rgba(255, 255, 255, 0.94);
       --tab-border: #d4d4d8;
       --watch-ring: #e4e4e7;
-      --watch-hand: #18191c;
-      --shadow-md: 0 10px 26px -6px rgba(0, 0, 0, 0.14), 0 4px 10px -2px rgba(0, 0, 0, 0.06);
     }
 
+    /* THEME 2 (Exam Paper) — Photo 2: Warm Ivory Clay-Neumorphic + Golden Ochre + Slate Sky-Teal */
     body.theme-exam {
-      /* Image 2: Warm Cream / Ivory Clay-Neumorphic + Ochre Gold + Slate Teal */
-      --bg-grad: linear-gradient(180deg, #ede5d8 0%, #f5efe6 50%, #faf7f2 100%);
-      --topbar-bg: linear-gradient(135deg, #3b2e25 0%, #4e4137 55%, #466675 100%);
-      --topbar-border: rgba(212, 163, 89, 0.55);
-      --card: #fcfaf6;
-      --card-border: #e5dccb;
-      --soft-panel: #f4ede1;
-      --primary: #b87d32;
-      --primary-dark: #8f5e20;
-      --primary-grad: linear-gradient(135deg, #c68d40, #4b6e80);
-      --accent: #46697a;
-      --accent-dark: #334f5d;
-      --accent-grad: linear-gradient(135deg, #4b7082, #365361);
-      --dark: #33271e;
-      --text: #33271e;
-      --muted: #6e5d4f;
-      --border: #d9ccb8;
-      --tab-wrap-bg: rgba(252, 250, 246, 0.90);
-      --tab-border: #dfd3be;
-      --watch-ring: #d4a359;
-      --watch-hand: #46697a;
-      --shadow-md: 0 12px 28px -6px rgba(84, 65, 42, 0.14), 0 4px 10px -2px rgba(84, 65, 42, 0.06);
+      --bg-grad: linear-gradient(180deg, #ece3d4 0%, #f4eee4 50%, #faf6ef 100%);
+      --topbar-bg: linear-gradient(135deg, #3c2f25 0%, #524236 52%, #476c7e 100%);
+      --topbar-border: rgba(216, 168, 92, 0.6);
+      --card: #fcf9f3;
+      --card-border: #ffffff;
+      --card-radius: 26px;
+      --card-shadow: 10px 10px 24px rgba(138, 118, 92, 0.18), -8px -8px 20px rgba(255, 255, 255, 0.92), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      --soft-panel: #f2eadc;
+      --primary: #c28838;
+      --primary-dark: #946321;
+      --primary-grad: linear-gradient(135deg, #cf9644, #b07628);
+      --accent: #476d80;
+      --accent-dark: #335160;
+      --accent-grad: linear-gradient(135deg, #4f798e, #395969);
+      --badge-alert: #b85d3b;
+      --dark: #35281e;
+      --text: #35281e;
+      --muted: #6f5e4f;
+      --border: #dfd3be;
+      --tab-wrap-bg: #f8f3ea;
+      --tab-border: #ffffff;
+      --watch-ring: #d8a85c;
     }
 
+    /* THEME 3 (Copy Checker) — Photo 3: Soft Warm-Sand Plush + Deep Indigo Navy + Forest Teal + Mustard & Rust */
     body.theme-checker {
-      /* Image 3: Soft Cool-Gray Neumorphic + Deep Midnight Space-Navy + Glowing Cyan */
-      --bg-grad: linear-gradient(180deg, #dfe4ec 0%, #eaedf3 50%, #f3f5f9 100%);
-      --topbar-bg: linear-gradient(135deg, #0d1322 0%, #162038 58%, #1e2d4d 100%);
-      --topbar-border: rgba(56, 189, 248, 0.55);
-      --card: #f7f9fc;
-      --card-border: #d3dbe8;
-      --soft-panel: #eaeef5;
-      --primary: #141d33;
-      --primary-dark: #0b101d;
-      --primary-grad: linear-gradient(135deg, #131c31, #0284c7);
-      --accent: #0284c7;
-      --accent-dark: #0369a1;
-      --accent-grad: linear-gradient(135deg, #0f172a, #0ea5e9);
-      --dark: #0f172a;
-      --text: #162036;
-      --muted: #52607a;
-      --border: #c7d2e3;
-      --tab-wrap-bg: rgba(247, 249, 252, 0.90);
-      --tab-border: #cbd5e1;
-      --watch-ring: #38bdf8;
-      --watch-hand: #0284c7;
-      --shadow-md: 8px 8px 20px rgba(163, 177, 198, 0.45), -6px -6px 16px rgba(255, 255, 255, 0.85);
+      --bg-grad: linear-gradient(180deg, #e5e0d6 0%, #ede9e0 52%, #f5f2eb 100%);
+      --topbar-bg: linear-gradient(135deg, #242a54 0%, #2f3668 58%, #1f6858 100%);
+      --topbar-border: rgba(224, 164, 56, 0.65);
+      --card: #f7f4ed;
+      --card-border: #ffffff;
+      --card-radius: 28px;
+      --card-shadow: 9px 9px 22px rgba(156, 148, 134, 0.26), -7px -7px 18px rgba(255, 255, 255, 0.94), inset 0 2px 5px rgba(255, 255, 255, 0.95);
+      --soft-panel: #ece3d2;
+      --primary: #2f3668;
+      --primary-dark: #20254a;
+      --primary-grad: linear-gradient(135deg, #2f3668, #3d4682);
+      --accent: #1f6858;
+      --accent-dark: #164d41;
+      --accent-grad: linear-gradient(135deg, #1f6858, #28826e);
+      --badge-alert: #c44d38;
+      --dark: #1d1e22;
+      --text: #222328;
+      --muted: #5c5850;
+      --border: #d8cfc0;
+      --tab-wrap-bg: #f5f1e8;
+      --tab-border: #ffffff;
+      --watch-ring: #e0a438;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -89,7 +93,7 @@
       color: var(--text);
       line-height: 1.55;
       padding-bottom: 48px;
-      transition: background 0.3s ease, color 0.3s ease;
+      transition: background 0.35s ease, color 0.3s ease;
     }
 
     /* Top Header */
@@ -102,7 +106,7 @@
       top: 0;
       z-index: 60;
       border-bottom: 2px solid var(--topbar-border);
-      transition: background 0.3s ease;
+      transition: background 0.35s ease;
     }
     .topbar-inner {
       max-width: 1080px;
@@ -115,7 +119,7 @@
     }
     .brand-group { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 44px; height: 44px; border-radius: 13px;
+      width: 44px; height: 44px; border-radius: 14px;
       background: rgba(255, 255, 255, 0.14);
       border: 1.5px solid var(--topbar-border);
       display: flex; align-items: center; justify-content: center;
@@ -124,7 +128,7 @@
       flex-shrink: 0;
     }
     .brand h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-sub { font-size: 0.76rem; color: rgba(255,255,255,0.82); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand-sub { font-size: 0.76rem; color: rgba(255,255,255,0.84); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .edit-school-btn {
       background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.25);
       padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; cursor: pointer;
@@ -136,7 +140,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(15, 23, 42, 0.48);
       border: 1.5px solid var(--topbar-border);
       padding: 4px 10px 4px 5px;
       border-radius: 999px;
@@ -150,21 +154,25 @@
       flex-shrink: 0;
     }
     .digital-sub { font-size: 0.74rem; font-weight: 700; color: #f8fafc; line-height: 1.2; }
-    .digital-sub span { display: block; font-size: 0.65rem; opacity: 0.8; font-weight: 600; }
+    .digital-sub span { display: block; font-size: 0.65rem; opacity: 0.82; font-weight: 600; }
 
     .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .pill-btn {
-      border: none; border-radius: 10px; padding: 7px 11px;
+      border: none; border-radius: 11px; padding: 7px 11px;
       font-size: 0.8rem; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px; transition: 0.2s;
     }
-    .btn-save { background: rgba(255,255,255,0.92); color: #0f172a; }
+    .btn-save { background: rgba(255,255,255,0.94); color: #0f172a; }
     .btn-save:hover { transform: translateY(-1px); background: #fff; }
-    .btn-server { background: rgba(6, 78, 59, 0.88); color: #6ee7b7; border: 1px solid #34d399; }
+    .btn-server { background: rgba(6, 78, 59, 0.9); color: #6ee7b7; border: 1px solid #34d399; }
     .btn-server:hover { background: #065f46; }
     .lang-select {
-      background: rgba(15, 23, 42, 0.78); color: #fff; border: 1px solid rgba(255,255,255,0.32);
-      border-radius: 10px; padding: 6px 9px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      background: rgba(15, 23, 42, 0.82); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 11px; padding: 6px 9px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-select option {
+      background: #ffffff;
+      color: #0f172a;
     }
 
     /* Segmented Tabs */
@@ -172,15 +180,14 @@
     .tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
       background: var(--tab-wrap-bg);
-      backdrop-filter: blur(8px);
       padding: 6px;
-      border-radius: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
       border: 1.5px solid var(--tab-border);
     }
     .tab-btn {
       border: none; background: transparent; padding: 11px 8px;
-      border-radius: 12px; font-size: 0.9rem; font-weight: 700;
+      border-radius: 13px; font-size: 0.9rem; font-weight: 700;
       color: var(--muted); cursor: pointer; transition: all 0.22s ease;
       display: flex; align-items: center; justify-content: center; gap: 6px;
     }
@@ -194,12 +201,12 @@
     .container { max-width: 1080px; margin: 14px auto; padding: 0 14px; }
     .card {
       background: var(--card);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
+      border-radius: var(--card-radius);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
       border: 1.5px solid var(--card-border);
       margin-bottom: 18px;
-      transition: background 0.3s ease, border-color 0.3s ease;
+      transition: all 0.35s ease;
     }
     .card-title { font-size: 1.08rem; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
     .card-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
@@ -215,7 +222,7 @@
     label.field-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 5px; }
     select, input[type="text"], textarea {
       width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
-      border-radius: 12px; font-size: 0.92rem; background: var(--soft-panel); color: var(--text);
+      border-radius: 13px; font-size: 0.92rem; background: var(--soft-panel); color: var(--text);
       transition: 0.2s;
     }
     select:focus, input:focus, textarea:focus {
@@ -230,7 +237,7 @@
     }
     .upload-btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 13px 10px; border-radius: 13px; font-weight: 700; font-size: 0.88rem;
+      padding: 13px 10px; border-radius: 15px; font-weight: 700; font-size: 0.88rem;
       cursor: pointer; border: none; transition: 0.2s; text-align: center;
     }
     .btn-cam { background: var(--primary-grad); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
@@ -241,7 +248,7 @@
     .btn-live:hover { opacity: 0.95; transform: translateY(-1px); }
 
     .action-btn {
-      width: 100%; padding: 14px; border: none; border-radius: 13px;
+      width: 100%; padding: 14px; border: none; border-radius: 15px;
       background: var(--primary-grad); color: #fff;
       font-size: 0.98rem; font-weight: 700; cursor: pointer; margin-top: 14px;
       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.22); transition: 0.2s;
@@ -253,13 +260,13 @@
       background: var(--accent-grad);
     }
 
-    /* Detected Book Info & Chapters Card (Used in Syllabus & Exam Paper) */
+    /* Detected Book Info & Chapters Card */
     .detected-box {
       display: none;
       margin-top: 16px;
       background: var(--soft-panel);
       border: 2px solid var(--primary);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
     }
     .detected-header {
@@ -277,14 +284,14 @@
       color: #fff;
       font-size: 0.76rem;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
     }
     .chapter-list-box {
       margin-top: 10px;
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 10px 12px;
       max-height: 270px;
       overflow-y: auto;
@@ -321,7 +328,7 @@
       background: var(--card);
       border: 1.5px solid var(--border);
       padding: 9px 11px;
-      border-radius: 11px;
+      border-radius: 13px;
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
@@ -340,7 +347,7 @@
     }
     .btn-new-search {
       padding: 13px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 2px solid var(--primary);
       background: var(--card);
       color: var(--primary);
@@ -351,7 +358,7 @@
     .btn-new-search:hover { filter: brightness(0.96); }
     .btn-approve {
       padding: 13px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: none;
       background: var(--accent-grad);
       color: #fff;
@@ -368,19 +375,19 @@
       margin-top: 16px;
       background: var(--soft-panel);
       border: 2px solid var(--accent);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
     }
 
     /* Mode Selector Pills in Copy Checker */
     .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .mode-card {
-      border: 2px solid var(--border); border-radius: 13px; padding: 11px 12px;
+      border: 2px solid var(--border); border-radius: 16px; padding: 12px 13px;
       cursor: pointer; background: var(--soft-panel); transition: 0.2s;
     }
     .mode-card.selected {
       border-color: var(--accent); background: var(--card);
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+      box-shadow: 0 4px 12px rgba(31, 104, 88, 0.16);
     }
     .mode-card h4 { font-size: 0.88rem; color: var(--dark); margin-bottom: 2px; }
     .mode-card p { font-size: 0.76rem; color: var(--muted); }
@@ -389,15 +396,15 @@
     .live-cam-panel {
       display: none;
       margin-top: 12px;
-      background: #0f172a;
-      border-radius: 16px;
+      background: #1a1e36;
+      border-radius: 20px;
       padding: 14px;
       color: #fff;
       border: 2px solid var(--accent);
     }
     .live-video-wrap {
       position: relative;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       background: #000;
       max-height: 320px;
@@ -408,13 +415,13 @@
     .live-video-wrap video { width: 100%; max-height: 320px; object-fit: cover; }
     .scan-guide {
       position: absolute; inset: 14px;
-      border: 2px dashed rgba(56, 189, 248, 0.85);
-      border-radius: 10px; pointer-events: none;
+      border: 2px dashed rgba(224, 164, 56, 0.9);
+      border-radius: 12px; pointer-events: none;
     }
     .live-badge {
       position: absolute; top: 10px; left: 10px;
-      background: rgba(220, 38, 38, 0.9); color: #fff;
-      font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--badge-alert); color: #fff;
+      font-size: 0.72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px;
     }
     .live-controls {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
@@ -423,33 +430,33 @@
 
     .tip-box {
       background: var(--soft-panel); border: 1.5px solid var(--border); color: var(--text);
-      padding: 10px 12px; border-radius: 11px; font-size: 0.82rem; margin-bottom: 14px;
+      padding: 10px 12px; border-radius: 13px; font-size: 0.82rem; margin-bottom: 14px;
     }
 
     .preview-box {
       margin-top: 10px; text-align: center; background: var(--soft-panel);
-      border: 1.5px dashed var(--border); border-radius: 12px; padding: 10px; display: none;
+      border: 1.5px dashed var(--border); border-radius: 14px; padding: 10px; display: none;
     }
-    .preview-box img { max-height: 220px; max-width: 100%; border-radius: 8px; }
+    .preview-box img { max-height: 220px; max-width: 100%; border-radius: 10px; }
     .preview-meta { font-size: 0.78rem; color: var(--accent-dark); font-weight: 700; margin-top: 6px; }
 
     /* Output Area */
     .output-box {
       margin-top: 18px; background: #ffffff; border: 1.5px solid var(--border);
-      border-radius: 18px; padding: 18px; display: none;
-      box-shadow: var(--shadow-md);
+      border-radius: var(--card-radius); padding: 20px; display: none;
+      box-shadow: var(--card-shadow);
     }
     .output-toolbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0;
     }
     .mini-btn {
-      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--soft-panel); color: var(--text); font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .mini-btn:hover { filter: brightness(0.95); }
     .mini-btn.pdf-btn {
-      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      background: var(--badge-alert);
       color: #fff;
       border: none;
     }
@@ -460,7 +467,7 @@
     /* Loader */
     .loader {
       display: none; text-align: center; padding: 18px; color: var(--primary); font-weight: 700;
-      background: var(--card); border-radius: 14px; margin-top: 12px; border: 1.5px solid var(--border);
+      background: var(--card); border-radius: 16px; margin-top: 12px; border: 1.5px solid var(--border);
     }
     .spinner {
       width: 34px; height: 34px; border: 4px solid var(--soft-panel); border-top-color: var(--primary);
@@ -474,7 +481,7 @@
       display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
     }
     .modal-card {
-      background: #fff; border-radius: 16px; max-width: 440px; width: 100%;
+      background: #fff; border-radius: 18px; max-width: 440px; width: 100%;
       padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.28); color: #0f172a;
     }
     .modal-card h3 { font-size: 1.08rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
@@ -533,8 +540,8 @@
           <circle cx="13" cy="29" r="1.8" fill="#475569" />
           <circle cx="29" cy="13" r="1.8" fill="#475569" />
           <line id="clock-hour" x1="50" y1="50" x2="50" y2="26" stroke="#0f172a" stroke-width="4.2" stroke-linecap="round" />
-          <line id="clock-min" x1="50" y1="50" x2="50" y2="16" stroke="#0284c7" stroke-width="3" stroke-linecap="round" />
-          <line id="clock-sec" x1="50" y1="56" x2="50" y2="12" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" />
+          <line id="clock-min" x1="50" y1="50" x2="50" y2="16" stroke="#1f6858" stroke-width="3" stroke-linecap="round" />
+          <line id="clock-sec" x1="50" y1="56" x2="50" y2="12" stroke="#c44d38" stroke-width="1.6" stroke-linecap="round" />
           <circle cx="50" cy="50" r="3.5" fill="#0f172a" />
         </svg>
         <div class="digital-sub">
@@ -577,7 +584,7 @@
 
   <main class="container">
 
-    <!-- ==================== TAB 1: SYLLABUS DESIGNER (UNCHANGED LOGIC, THEME 1) ==================== -->
+    <!-- ==================== TAB 1: SYLLABUS DESIGNER (THEME 1: MONOCHROME SPLIT) ==================== -->
     <section id="panel-syllabus" class="tab-panel active">
       <div class="card no-print">
         <div class="card-title" data-i18n="sylTitle">Step 1: किताब के कवर या विषय-सूची (Index) की फोटो अपलोड करें</div>
@@ -728,7 +735,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: EXAM PAPER GENERATOR (UPDATED WORKFLOW + THEME 2) ==================== -->
+    <!-- ==================== TAB 2: EXAM PAPER GENERATOR (THEME 2: WARM CLAY & OCHRE/TEAL) ==================== -->
     <section id="panel-exam" class="tab-panel">
       <div class="card no-print">
         <div class="card-title">📝 Step 1: किताब के कवर या विषय-सूची (Index) की फोटो अपलोड करें</div>
@@ -747,7 +754,6 @@
             </label>
           </div>
 
-          <!-- Direct Live Camera for Exam Paper Book Cover -->
           <div id="exam-cam-box" class="live-cam-panel" style="margin-bottom:14px;">
             <div class="live-video-wrap">
               <video id="exam-video" autoplay playsinline muted></video>
@@ -771,7 +777,6 @@
           <span>AI किताब की कक्षा, विषय, माध्यम, पब्लिशर और सभी चैप्टर्स की सूची निकाल रहा है...</span>
         </div>
 
-        <!-- Auto-Detected Book Info & Chapter Checklist for Exam Paper -->
         <div id="exam-detected-box" class="detected-box">
           <div class="detected-header">
             <strong style="font-size:1rem;">📚 किताब का ऑटो-डिटेक्टेड विवरण एवं चैप्टर्स</strong>
@@ -817,14 +822,12 @@
             </div>
           </div>
 
-          <!-- Two Required Buttons: New Search & Approve -->
           <div class="btn-pair">
             <button type="button" class="btn-new-search" onclick="resetExamNewSearch()">🔄 New Search</button>
             <button type="button" class="btn-approve" onclick="approveAndContinueExam()">✅ Approve & Continue</button>
           </div>
         </div>
 
-        <!-- Step 2: Question Types Checklist, Exam Type, Exam Medium, Max Marks, Reset & Generate -->
         <div id="exam-step2-box" class="month-step-box">
           <div style="font-weight:800; font-size:1rem; margin-bottom:10px;">
             📝 Step 2: चुने गए चैप्टर्स से किस-किस टाइप के क्वेश्चन पूछने हैं? (टिक करें)
@@ -876,7 +879,6 @@
             </div>
           </div>
 
-          <!-- Two Required Buttons: Reset & Generate -->
           <div class="btn-pair">
             <button type="button" class="btn-new-search" onclick="resetExamNewSearch()">🔄 Reset</button>
             <button id="exam-btn" type="button" class="btn-approve" onclick="runGenerateExamAI()">✨ Generate</button>
@@ -901,7 +903,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: HIGH-PRECISION COPY CHECKER (UNCHANGED LOGIC, THEME 3) ==================== -->
+    <!-- ==================== TAB 3: COPY CHECKER (THEME 3: WARM PLUSH + INDIGO NAVY + FOREST TEAL + MUSTARD/RUST) ==================== -->
     <section id="panel-checker" class="tab-panel">
       <div class="card no-print">
         <div class="card-title">✍️ हाई-प्रिसिजन कॉपी चेकर (मात्रा, वर्तनी व स्टेप ऑडिट + Real-Time)</div>
@@ -980,7 +982,7 @@
               <input type="checkbox" id="live-auto-toggle" onchange="toggleAutoLiveScan()" />
               🔁 ऑटो लाइव (हर 12 सेकंड)
             </label>
-            <button type="button" class="pill-btn" style="background:#dc2626; color:#fff;" onclick="stopLiveCheckerCamera()">⏹️ बंद करें</button>
+            <button type="button" class="pill-btn" style="background:#c44d38; color:#fff;" onclick="stopLiveCheckerCamera()">⏹️ बंद करें</button>
           </div>
         </div>
 
@@ -1002,7 +1004,7 @@
           <strong>✍️ कॉपी जांच रिपोर्ट (Line-by-Line Audit)</strong>
           <div>
             <button class="mini-btn" onclick="copyText('chk-result')">📋 रिपोर्ट कॉपी करें</button>
-            <button class="mini-btn" onclick="window.print()">🖨️ प्रिंट</button>
+            <button class="mini-btn pdf-btn" onclick="window.print()">🖨️ प्रिंट / PDF</button>
           </div>
         </div>
         <div id="chk-result" class="result-content"></div>
@@ -1316,7 +1318,7 @@
       document.body.classList.add('theme-' + tabId);
     }
 
-    // ==================== 1. SYLLABUS DESIGNER (UNCHANGED) ====================
+    // ==================== 1. SYLLABUS DESIGNER ====================
     async function openSyllabusCamera() {
       const camBox = document.getElementById('syl-cam-box');
       const video = document.getElementById('syl-video');
@@ -1558,7 +1560,7 @@ Structure the syllabus clearly with these essential sections:
       setTimeout(() => { document.title = oldTitle; }, 1000);
     }
 
-    // ==================== 2. EXAM PAPER GENERATOR (NEW WORKFLOW) ====================
+    // ==================== 2. EXAM PAPER GENERATOR ====================
     async function openExamCamera() {
       const camBox = document.getElementById('exam-cam-box');
       const video = document.getElementById('exam-video');
@@ -1814,7 +1816,7 @@ Format the output cleanly into TWO clearly separated parts:
       setTimeout(() => { document.title = oldTitle; }, 1000);
     }
 
-    // ==================== 3. COPY CHECKER (UNCHANGED) ====================
+    // ==================== 3. COPY CHECKER ====================
     function setCheckMode(mode) {
       state.chk.mode = mode;
       document.getElementById('mode-strict').classList.toggle('selected', mode === 'strict');
