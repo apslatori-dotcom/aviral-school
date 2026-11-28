@@ -54,12 +54,11 @@ exports.handler = async function (event) {
       };
     }
 
-    // Primary + Automatic Free-Tier Fallback Models
+    // Valid, fast free-tier models with automatic fallback
     const models = [
       "gemini-3-flash-preview",
-      "gemini-3.6-flash",
-      "gemini-3.5-flash-lite",
-      "gemini-3.1-flash-lite",
+      "gemini-2.5-flash",
+      "gemini-2.0-flash",
     ];
 
     const parts = [];
@@ -76,7 +75,8 @@ exports.handler = async function (event) {
     const requestPayload = {
       contents: [{ role: "user", parts }],
       generationConfig: {
-        maxOutputTokens: body.maxOutputTokens || 4096,
+        temperature: typeof body.temperature === "number" ? body.temperature : 0.25,
+        maxOutputTokens: body.maxOutputTokens || 3500,
       },
     };
 
@@ -86,49 +86,69 @@ exports.handler = async function (event) {
       for (const apiKey of keys) {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-        const response = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(requestPayload),
-        });
+        // 8.2s per-request guard so Netlify's 10s hard limit never kills the response silently
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8200);
 
-        const data = await response.json();
+        try {
+          const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(requestPayload),
+            signal: controller.signal,
+          });
+          clearTimeout(timer);
 
-        if (response.ok && data.candidates?.[0]?.content?.parts) {
-          const text = data.candidates[0].content.parts
-            .map((p) => p.text || "")
-            .join("");
+          const rawText = await response.text();
+          let data = {};
+          try {
+            data = JSON.parse(rawText);
+          } catch (_) {
+            data = { error: { message: rawText.slice(0, 200) } };
+          }
 
-          return {
-            statusCode: 200,
-            headers,
-            body: JSON.stringify({
-              text,
-              model,
-              candidates: data.candidates,
-            }),
-          };
-        }
+          if (response.ok && data.candidates?.[0]?.content?.parts) {
+            const text = data.candidates[0].content.parts
+              .map((p) => p.text || "")
+              .join("");
 
-        lastError =
-          data.error?.message || `HTTP ${response.status} (${model})`;
+            return {
+              statusCode: 200,
+              headers,
+              body: JSON.stringify({
+                text,
+                model,
+                candidates: data.candidates,
+              }),
+            };
+          }
 
-        // High demand या मॉडल व्यस्त होने पर तुरंत अगले बैकअप मॉडल पर स्विच करें
-        if (
-          response.status === 503 ||
-          response.status === 500 ||
-          response.status === 404 ||
-          lastError.toLowerCase().includes("high demand") ||
-          lastError.toLowerCase().includes("overloaded")
-        ) {
+          lastError =
+            data.error?.message || `HTTP ${response.status} (${model})`;
+
+          // If model is busy/unavailable, switch immediately to next backup model
+          if (
+            response.status === 503 ||
+            response.status === 500 ||
+            response.status === 404 ||
+            lastError.toLowerCase().includes("high demand") ||
+            lastError.toLowerCase().includes("overloaded")
+          ) {
+            break;
+          }
+        } catch (fetchErr) {
+          clearTimeout(timer);
+          lastError =
+            fetchErr.name === "AbortError"
+              ? `मॉडल (${model}) को जवाब देने में 8 सेकंड से अधिक समय लगा—कृपया पुनः प्रयास करें।`
+              : fetchErr.message;
           break;
         }
-        // यदि कोटा (429) भरा हो तो अगली API Key आज़माएं
       }
     }
 
     return {
-      statusCode: 503,
+      statusCode: 502,
       headers,
       body: JSON.stringify({ error: lastError }),
     };
