@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>AVIRAL - Breath of a School</title>
   <meta name="theme-color" content="#121316" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AVIRAL" />
+  <link rel="manifest" href="/manifest.json" />
   <style>
     /* ==================== 3 SEPARATE FEATURE THEMES (MATCHING UPLOADED PHOTOS 1, 2 & 3) ==================== */
 
@@ -1278,11 +1283,14 @@
     }
     setInterval(updateAnalogClock, 1000);
 
-    // Load saved school name & init clock
+    // Load saved school name, register Service Worker & init clock
     window.addEventListener('DOMContentLoaded', () => {
       updateAnalogClock();
       const savedSchool = localStorage.getItem('aviral_school_info');
       if (savedSchool) document.getElementById('schoolAddressText').textContent = savedSchool;
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
     });
 
     function editSchoolInfo() {
@@ -1294,16 +1302,18 @@
       }
     }
 
-    // PWA Install
+    // PWA Install Prompt
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredPrompt = e;
     });
-    function installAppPrompt() {
+    async function installAppPrompt() {
       if (state.deferredPrompt) {
         state.deferredPrompt.prompt();
+        await state.deferredPrompt.userChoice;
+        state.deferredPrompt = null;
       } else {
-        alert('मोबाइल ब्राउज़र के ऊपर दाईं ओर 3 बिंदुओं (⋮) पर क्लिक करके "Add to Home Screen" चुनें—ऐप सीधे होम स्क्रीन पर सेव हो जाएगा।');
+        alert('मोबाइल ब्राउज़र के ऊपर दाईं ओर 3 बिंदुओं (⋮) पर क्लिक करके "Add to home screen" → "Install" चुनें—ऐप सीधे फुल-स्क्रीन मोबाइल ऐप के रूप में इंस्टॉल हो जाएगा।');
       }
     }
 
