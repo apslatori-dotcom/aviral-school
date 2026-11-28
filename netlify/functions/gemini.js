@@ -54,11 +54,11 @@ exports.handler = async function (event) {
       };
     }
 
-    // Valid, fast free-tier models with automatic fallback
+    // Active Free-Tier Gemini 3 Models (Replacing retired gemini-2.0-flash)
     const models = [
-      "gemini-3-flash-preview",
-      "gemini-2.5-flash",
-      "gemini-2.0-flash",
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
     ];
 
     const parts = [];
@@ -86,9 +86,8 @@ exports.handler = async function (event) {
       for (const apiKey of keys) {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-        // 8.2s per-request guard so Netlify's 10s hard limit never kills the response silently
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8200);
+        const timer = setTimeout(() => controller.abort(), 8800);
 
         try {
           const response = await fetch(url, {
@@ -132,7 +131,8 @@ exports.handler = async function (event) {
             response.status === 500 ||
             response.status === 404 ||
             lastError.toLowerCase().includes("high demand") ||
-            lastError.toLowerCase().includes("overloaded")
+            lastError.toLowerCase().includes("overloaded") ||
+            lastError.toLowerCase().includes("no longer available")
           ) {
             break;
           }
@@ -140,7 +140,7 @@ exports.handler = async function (event) {
           clearTimeout(timer);
           lastError =
             fetchErr.name === "AbortError"
-              ? `मॉडल (${model}) को जवाब देने में 8 सेकंड से अधिक समय लगा—कृपया पुनः प्रयास करें।`
+              ? `मॉडल (${model}) को जवाब देने में समय सीमा से अधिक समय लगा—कृपया पुनः प्रयास करें।`
               : fetchErr.message;
           break;
         }
