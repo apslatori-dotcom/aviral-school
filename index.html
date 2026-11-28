@@ -309,7 +309,7 @@
     .mode-card h4 { font-size: 0.88rem; color: var(--dark); margin-bottom: 2px; }
     .mode-card p { font-size: 0.76rem; color: var(--muted); }
 
-    /* Real-Time Live Camera Viewfinder Box */
+    /* Live Camera Viewfinder Box */
     .live-cam-panel {
       display: none;
       margin-top: 12px;
@@ -460,7 +460,6 @@
       <div class="watch-widget" title="Live Analog Watch">
         <svg class="analog-clock" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="46" fill="none" stroke="#1e3a8a" stroke-width="2" />
-          <!-- Hour markers -->
           <line x1="50" y1="7" x2="50" y2="14" stroke="#0f172a" stroke-width="3" />
           <line x1="93" y1="50" x2="86" y2="50" stroke="#0f172a" stroke-width="3" />
           <line x1="50" y1="93" x2="50" y2="86" stroke="#0f172a" stroke-width="3" />
@@ -473,7 +472,6 @@
           <circle cx="13" cy="71" r="1.8" fill="#475569" />
           <circle cx="13" cy="29" r="1.8" fill="#475569" />
           <circle cx="29" cy="13" r="1.8" fill="#475569" />
-          <!-- Hands -->
           <line id="clock-hour" x1="50" y1="50" x2="50" y2="26" stroke="#0f172a" stroke-width="4.2" stroke-linecap="round" />
           <line id="clock-min" x1="50" y1="50" x2="50" y2="16" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" />
           <line id="clock-sec" x1="50" y1="56" x2="50" y2="12" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round" />
@@ -519,7 +517,7 @@
 
   <main class="container">
 
-    <!-- ==================== TAB 1: SYLLABUS DESIGNER (UPDATED WORKFLOW) ==================== -->
+    <!-- ==================== TAB 1: SYLLABUS DESIGNER ==================== -->
     <section id="panel-syllabus" class="tab-panel active">
       <div class="card no-print">
         <div class="card-title" data-i18n="sylTitle">Step 1: किताब के कवर या विषय-सूची (Index) की फोटो अपलोड करें</div>
@@ -528,14 +526,27 @@
         <div id="syl-upload-area">
           <label class="field-label" data-i18n="sylPickLabel">1. किताब की फोटो चुनें (Auto-Scan होगा)</label>
           <div class="upload-row">
-            <label class="upload-btn btn-cam">
+            <button type="button" class="upload-btn btn-cam" onclick="openSyllabusCamera()">
               <span data-i18n="btnCam">📷 कैमरे से फोटो लें</span>
-              <input id="syl-cam-input" type="file" accept="image/*" capture="environment" hidden onchange="handleSyllabusAutoScan(event)" />
-            </label>
+            </button>
+            <input id="syl-cam-input" type="file" accept="image/*" capture="environment" hidden onchange="handleSyllabusAutoScan(event)" />
             <label class="upload-btn btn-gal">
               <span data-i18n="btnGal">🖼️ गैलरी से फोटो चुनें</span>
               <input id="syl-gal-input" type="file" accept="image/*" hidden onchange="handleSyllabusAutoScan(event)" />
             </label>
+          </div>
+
+          <!-- Direct Live Camera Box for Syllabus Book Cover (Works on Laptop Webcam & Mobile) -->
+          <div id="syl-cam-box" class="live-cam-panel" style="border-color:#2563eb; margin-bottom:14px;">
+            <div class="live-video-wrap">
+              <video id="syl-video" autoplay playsinline muted></video>
+              <div class="scan-guide"></div>
+              <span class="live-badge" style="background:#2563eb;">📷 BOOK CAMERA</span>
+            </div>
+            <div class="live-controls">
+              <button type="button" class="pill-btn btn-save" onclick="captureSyllabusCameraFrame()">📸 फोटो खींचें (Capture & Scan)</button>
+              <button type="button" class="pill-btn" style="background:#dc2626; color:#fff;" onclick="stopSyllabusCamera()">✖️ बंद करें</button>
+            </div>
           </div>
         </div>
 
@@ -863,7 +874,7 @@
   <script>
     // State Store
     const state = {
-      syl: { file: null, chapters: [], allChecked: true },
+      syl: { file: null, chapters: [], allChecked: true, stream: null },
       exam: { file: null },
       chk: { file: null, mode: 'strict', stream: null, autoTimer: null },
       deferredPrompt: null
@@ -1145,10 +1156,57 @@
       document.getElementById('panel-' + tabId).classList.add('active');
     }
 
-    // ==================== SYLLABUS DESIGNER: AUTO-SCAN, NEW SEARCH, APPROVE & GENERATE ====================
-    async function handleSyllabusAutoScan(event) {
+    // ==================== SYLLABUS DESIGNER: DIRECT LIVE CAMERA + AUTO-SCAN ====================
+    async function openSyllabusCamera() {
+      const camBox = document.getElementById('syl-cam-box');
+      const video = document.getElementById('syl-video');
+      try {
+        if (state.syl.stream) stopSyllabusCamera();
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        });
+        state.syl.stream = stream;
+        video.srcObject = stream;
+        camBox.style.display = 'block';
+      } catch (err) {
+        // Fallback to native file input if camera hardware is unavailable
+        document.getElementById('syl-cam-input').click();
+      }
+    }
+
+    function stopSyllabusCamera() {
+      if (state.syl.stream) {
+        state.syl.stream.getTracks().forEach(t => t.stop());
+        state.syl.stream = null;
+      }
+      const camBox = document.getElementById('syl-cam-box');
+      if (camBox) camBox.style.display = 'none';
+    }
+
+    function captureSyllabusCameraFrame() {
+      const video = document.getElementById('syl-video');
+      if (!video || !video.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      stopSyllabusCamera();
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'book_cover.jpg', { type: 'image/jpeg' });
+        processSyllabusFile(file);
+      }, 'image/jpeg', 0.90);
+    }
+
+    function handleSyllabusAutoScan(event) {
       const file = event.target.files[0];
       if (!file) return;
+      stopSyllabusCamera();
+      processSyllabusFile(file);
+    }
+
+    async function processSyllabusFile(file) {
       state.syl.file = file;
 
       const reader = new FileReader();
@@ -1246,6 +1304,7 @@ If only the front cover is shown and chapters aren't listed on it, provide the s
     }
 
     function resetSyllabusSearch() {
+      stopSyllabusCamera();
       state.syl.file = null;
       state.syl.chapters = [];
       document.getElementById('syl-cam-input').value = '';
@@ -1319,7 +1378,6 @@ Structure the syllabus clearly with these essential sections:
 ### 4. 🎨 एक्टिविटीज का पूरा विवरण (Classroom & Bagless Day Activities)
 (Specific hands-on activities, games, role-play, chart work, and oral/written exercises for each chapter/month.)`;
 
-        // Text-only fast generation (completes in ~3-5 seconds, zero timeout risk)
         const reply = await callServerAI(prompt, null, 0.3, 3200);
         resultEl.innerHTML = formatMarkdown(reply);
         outBox.style.display = 'block';
@@ -1540,7 +1598,7 @@ Structure the syllabus clearly with these essential sections:
         let data = {};
         try { data = JSON.parse(rawText); } catch (_) {}
         if (res.ok && !data.error && !data.errorMessage) {
-          const modelName = data.model || data.modelVersion || 'gemini-3-flash-preview';
+          const modelName = data.model || data.modelVersion || 'gemini-3.8-flash';
           box.className = 'status-banner success';
           box.textContent = `✅ Netlify Secure Server पूरी तरह सक्रिय है! (Model: ${modelName})`;
         } else {
