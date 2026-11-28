@@ -1,0 +1,25 @@
+{
+  "name": "AVIRAL - Breath of a School",
+  "short_name": "AVIRAL",
+  "description": "Smart Syllabus Designer, Exam Paper Generator & AI Copy Checker",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121316",
+  "theme_color": "#121316",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23121316'/%3E%3Crect x='28' y='28' width='456' height='456' rx='92' fill='none' stroke='%23e0a438' stroke-width='14'/%3E%3Ctext x='256' y='230' text-anchor='middle' font-size='155'%3E%F0%9F%8F%AB%3C/text%3E%3Ctext x='256' y='385' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='88' fill='%23ffffff' letter-spacing='4'%3EAVIRAL%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23121316'/%3E%3Crect x='28' y='28' width='456' height='456' rx='92' fill='none' stroke='%23e0a438' stroke-width='14'/%3E%3Ctext x='256' y='230' text-anchor='middle' font-size='155'%3E%F0%9F%8F%AB%3C/text%3E%3Ctext x='256' y='385' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='88' fill='%23ffffff' letter-spacing='4'%3EAVIRAL%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
